@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ef">
+  <meta name="theme-color" content="#f5f8fc">
   <title>Old Lead Follow-Up for Real Estate Agents | ARKON</title>
   <meta name="description" content="Find the buyer, seller, and open-house conversations already in your database that may be worth revisiting.">
   <link rel="canonical" href="https://www.arkonsysai.com/real-estate-agent">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
-    :root{color-scheme:light;--paper:#f6f5ef;--white:#fff;--ink:#1b2b2b;--muted:#596865;--sage:#315d4b;--sage-soft:#e6eee7;--mint:#8defcf;--line:#d8dfd8;--gold:#c9a66b;--max:1120px}
+    :root{color-scheme:light;--paper:#f5f8fc;--white:#fff;--ink:#07131f;--muted:#536271;--sage:#07131f;--sage-soft:#e9f8f3;--mint:#8defcf;--line:#d8e2e8;--gold:#8defcf;--max:1120px}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -18,10 +18,10 @@
     .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
     .brand{display:flex;flex-direction:column;color:var(--ink);font-weight:900;font-size:1.28rem;letter-spacing:.13em;line-height:1}
     .brand small{margin-top:6px;color:var(--muted);font-size:.52rem;letter-spacing:.34em}
-    .nav{display:flex;align-items:center;gap:28px;color:#44534e;font-size:.91rem}
+    .nav{display:flex;align-items:center;gap:28px;color:#536271;font-size:.91rem}
     .nav>a:not(.button):hover,.text-link:hover{color:var(--sage)}
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:12px 19px;border:1px solid var(--sage);border-radius:5px;background:var(--sage);color:#fff;font-weight:750;line-height:1.2;transition:background .18s ease,transform .18s ease}
-    .button:hover{transform:translateY(-1px);background:#244937}
+    .button:hover{transform:translateY(-1px);background:#10283a}
     .button.outline{background:transparent;color:var(--sage)}
     .button.outline:hover{background:var(--sage-soft)}
     .button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
@@ -31,57 +31,61 @@
     h1,h2,h3,p{margin-top:0}
     h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
     h1{max-width:660px;margin-bottom:20px;font-size:clamp(2.9rem,5.5vw,4.65rem);line-height:1.04}
-    .lede{max-width:620px;margin-bottom:27px;color:#465650;font-size:1.12rem;line-height:1.75}
+    .lede{max-width:620px;margin-bottom:27px;color:#536271;font-size:1.12rem;line-height:1.75}
     .actions{display:flex;flex-wrap:wrap;gap:11px}
-    .fine{margin:14px 0 0;color:#697871;font-size:.83rem}
-    .day-card{position:relative;padding:29px 30px 25px;border:1px solid #d9ded7;background:var(--white);box-shadow:0 16px 45px rgba(39,57,47,.08)}
-    .day-card::before{position:absolute;top:-7px;left:24px;width:52px;height:12px;background:#d8e5da;content:""}
-    .day-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-    .day-card-head strong{font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;font-weight:500}
-    .day-card-head span{color:#718078;font-size:.79rem}
-.contact-story{padding:21px 0 12px}
-    .contact-story .eyebrow{margin-bottom:7px;font-size:.67rem}
-    .contact-story h2{margin:0 0 7px;font-family:Georgia,'Times New Roman',serif;font-size:2rem;font-weight:500;letter-spacing:-.03em}
-    .contact-story>p:not(.eyebrow){margin:0;color:#586760;font-size:.93rem}
-    .day-list{display:grid;gap:0;margin:4px 0 0;padding:0;list-style:none}
-    .day-list li{display:grid;grid-template-columns:68px 1fr;gap:13px;padding:15px 0;border-bottom:1px solid #e6e9e3}
-    .day-list time{color:#718078;font-size:.8rem}
-    .day-list strong{display:block;font-size:.91rem;font-weight:730}
-    .day-list small{display:block;margin-top:2px;color:#68766f;font-size:.82rem}
-    .day-note{margin:17px 0 0;padding-left:13px;border-left:3px solid var(--gold);color:#495851;font-size:.87rem}
+    .fine{margin:14px 0 0;color:#647383;font-size:.83rem}
+    .day-card{position:relative;overflow:hidden;padding:22px;border:1px solid #d8e2e8;border-radius:18px;background:#07131f;color:#f5f8fc;box-shadow:0 24px 65px rgba(7,19,31,.19)}
+    .day-card::before{position:absolute;inset:0 0 auto;height:4px;background:#8defcf;content:""}
+    .day-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid rgba(245,248,252,.14)}
+    .day-card-head strong{font-family:Georgia,"Times New Roman",serif;font-size:1.18rem;font-weight:500}
+    .day-card-head span{padding:5px 9px;border:1px solid rgba(141,239,207,.35);border-radius:99px;color:#8defcf;font-size:.75rem;white-space:nowrap}
+    .thread-person{display:flex;align-items:center;gap:11px;padding:17px 0 14px}
+    .avatar{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:#183347;color:#8defcf;font-weight:800}
+    .thread-person strong{display:block;font-size:.96rem}
+    .thread-person small{display:block;color:#b2c1cf;font-size:.8rem}
+    .sms-label{margin:5px 0 9px;color:#b2c1cf;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}
+    .sms-bubble{max-width:95%;margin-left:auto;padding:14px 16px;border-radius:16px 16px 4px 16px;background:#8defcf;color:#07131f;font-size:.96rem;line-height:1.55}
+    .sms-meta{margin:7px 3px 0;text-align:right;color:#b2c1cf;font-size:.75rem}
+    .wait-state{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 14px;border:1px solid rgba(141,239,207,.34);border-radius:11px;background:rgba(141,239,207,.08)}
+    .wait-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#8defcf;box-shadow:0 0 0 0 rgba(141,239,207,.55);animation:waitPulse 2s infinite}
+    .wait-state strong{display:block;color:#f5f8fc;font-size:.88rem}
+    .wait-state small{display:block;color:#b2c1cf;font-size:.8rem}
+    @keyframes waitPulse{70%{box-shadow:0 0 0 7px rgba(141,239,207,0)}100%{box-shadow:0 0 0 0 rgba(141,239,207,0)}}
+    .reply-note{margin:15px 1px 0;color:#c0ccd7;font-size:.86rem;line-height:1.55}
+    .example-note{margin:12px 1px 0;color:#8798a8;font-size:.74rem;line-height:1.45}
     .section{padding:76px 0;border-top:1px solid var(--line)}
     .section-heading{max-width:750px;margin-bottom:32px}
     h2{margin-bottom:13px;font-size:clamp(2.1rem,3.7vw,3.2rem);line-height:1.12}
     .section-heading>p:not(.eyebrow){color:var(--muted);font-size:1.04rem}
-    .work-list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;border-top:1px solid #cfd8cf}
-    .work-item{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:24px 0;border-bottom:1px solid #cfd8cf}
-    .work-num{color:#7a967f;font-family:Georgia,"Times New Roman",serif;font-size:1.4rem}
+    .work-list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;border-top:1px solid #d8e2e8}
+    .work-item{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:24px 0;border-bottom:1px solid #d8e2e8}
+    .work-num{color:#637687;font-family:Georgia,"Times New Roman",serif;font-size:1.4rem}
     .work-item h3{margin:0 0 5px;font-size:1.05rem}
     .work-item p{margin:0;color:var(--muted);font-size:.93rem}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d7dfd7;border:1px solid #d7dfd7}
-    .step{padding:25px;background:#fbfcf9}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d8e2e8;border:1px solid #d8e2e8}
+    .step{padding:25px;background:#ffffff}
     .step small{color:var(--sage);font-size:.72rem;font-weight:850;letter-spacing:.14em}
     .step h3{margin:8px 0;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;font-weight:500}
     .step p{margin:0;color:var(--muted);font-size:.92rem}
     .human{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;padding:37px;background:var(--sage-soft)}
     .human h2{margin-bottom:0;font-size:2.2rem}
-    .human p{margin:0;color:#46564d}
+    .human p{margin:0;color:#536271}
     .promise-list{display:grid;gap:10px;margin:19px 0 0;padding:0;list-style:none}
-    .promise-list li{display:flex;gap:10px;color:#35463d;font-size:.91rem}
+    .promise-list li{display:flex;gap:10px;color:#07131f;font-size:.91rem}
     .promise-list li::before{content:"✓";color:var(--sage);font-weight:900}
     .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .faq{padding:20px 0;border-top:1px solid #cfd8cf}
+    .faq{padding:20px 0;border-top:1px solid #d8e2e8}
     .faq h3{margin-bottom:6px;font-size:.98rem}
     .faq p{margin:0;color:var(--muted);font-size:.91rem}
-    .closing{padding:63px 25px;text-align:center;background:#e8eee8}
+    .closing{padding:63px 25px;text-align:center;background:#e9f8f3}
     .closing h2{max-width:760px;margin:0 auto 13px}
     .closing p{max-width:620px;margin:0 auto 22px;color:var(--muted)}
-    footer{padding:27px 0 38px;color:#67766f;font-size:.82rem}
+    footer{padding:27px 0 38px;color:#657687;font-size:.82rem}
     .foot-row{display:flex;justify-content:space-between;gap:20px;padding-top:20px;border-top:1px solid var(--line)}
-    .foot-row a{color:#40564b}
+    .foot-row a{color:#536271}
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:55px 0 62px}.day-card{max-width:650px}.human{grid-template-columns:1fr;gap:14px}.steps{grid-template-columns:1fr}}
     @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 30px))}.topbar{height:68px}.brand{font-size:1.1rem}.nav{gap:0}.nav>a:not(.button){display:none}.nav .button{min-height:42px;padding:9px 11px;font-size:.81rem}.hero{padding:43px 0 52px}h1{font-size:clamp(2.7rem,13vw,3.6rem)}.lede{font-size:1.01rem}.actions{display:grid}.actions .button{width:100%}.day-card{padding:23px 18px 20px}.day-card-head{align-items:flex-start;flex-direction:column;gap:3px}.day-list li{grid-template-columns:54px 1fr;gap:9px}.section{padding:58px 0}.work-list,.faq-list{grid-template-columns:1fr}.human{padding:24px 20px}.closing{padding:44px 18px}.foot-row{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
@@ -108,18 +112,21 @@
           <p class="fine">You choose who to revisit. NAYA follows the settings you enable, respects recorded permissions and outreach hours, and brings replies needing your judgment back to you.</p>
         </div>
 
-        <aside class="day-card" aria-label="Illustrative example of an old buyer lead">
-          <div class="day-card-head"><strong>A conversation worth revisiting</strong><span>Illustrative example</span></div>
-          <div class="contact-story">
-            <p class="eyebrow">Past buyer · went quiet</p>
-            <h2>Jordan Lee</h2>
-            <p>Was looking for a three-bedroom home. Put the search on hold after a job change.</p>
+        <aside class="day-card" aria-label="Illustrative NAYA text follow-up and waiting state">
+          <div class="day-card-head"><strong>From an old lead to a live conversation</strong><span>Example</span></div>
+          <div class="thread-person">
+            <div class="avatar" aria-hidden="true">JL</div>
+            <div><strong>Jordan Lee</strong><small>Past buyer · agent-approved follow-up</small></div>
           </div>
-          <ul class="day-list">
-            <li><time>INTEREST</time><div><strong>What they were looking for</strong><small>Home preferences from the earlier conversation</small></div></li>
-            <li><time>HISTORY</time><div><strong>Where the conversation paused</strong><small>Last contact and the reason plans changed</small></div></li>
-          </ul>
-          <p class="day-note">Bring the context back into view. You choose whether to enroll the contact for NAYA follow-up.</p>
+          <p class="sms-label">NAYA · text message</p>
+          <div class="sms-bubble">Hi Jordan, this is NAYA with [Brokerage], working with [Agent]. You reached out about buying a home a while back. Is that still something you’re considering?</div>
+          <p class="sms-meta">Sent · just now</p>
+          <div class="wait-state" role="status">
+            <span class="wait-dot" aria-hidden="true"></span>
+            <div><strong>Waiting for Jordan’s response</strong><small>NAYA waits before any next follow-up.</small></div>
+          </div>
+          <p class="reply-note">When Jordan replies, the pending follow-up pauses and NAYA continues in this text thread. If the reply needs your judgment, NAYA brings it back to you.</p>
+          <p class="example-note">Illustrative message. A real follow-up depends on the agent’s approval, saved cadence, and recorded permissions.</p>
         </aside>
       </div>
     </section>
