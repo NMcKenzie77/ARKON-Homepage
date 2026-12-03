@@ -59,6 +59,20 @@
     .wait-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(130,247,202,.45);animation:waitPulse 2s infinite}
     @keyframes waitPulse{70%{box-shadow:0 0 0 8px rgba(130,247,202,0)}100%{box-shadow:0 0 0 0 rgba(130,247,202,0)}}
     .reply-note{margin:14px 1px 0;padding:12px 13px;border:1px solid rgba(130,247,202,.2);border-radius:14px;background:rgba(130,247,202,.045);color:#c2cfe1;font-size:.86rem;line-height:1.55}
+    .slot-options{display:grid;gap:9px;margin:12px 0 4px;padding:15px;border:1px solid var(--line-strong);border-radius:16px;background:rgba(12,27,45,.9);animation:messageIn .28s ease-out both}
+    .slot-options strong{font-size:.9rem}
+    .slot-options p{margin:0 0 2px;color:var(--muted);font-size:.78rem}
+    .slot-choice{width:100%;padding:11px 13px;border:1px solid rgba(103,216,255,.34);border-radius:12px;background:rgba(103,216,255,.08);color:var(--text);text-align:left;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    .slot-choice:hover,.slot-choice:focus-visible{border-color:var(--mint);background:rgba(130,247,202,.12);transform:translateY(-1px);outline:none}
+    .slot-choice:disabled{cursor:default;opacity:.58}
+    .slot-choice[aria-pressed="true"]{border-color:var(--mint);background:rgba(130,247,202,.16);opacity:1}
+    .agent-notification{display:grid;gap:9px;margin:14px 1px 0;padding:16px;border:1px solid rgba(130,247,202,.28);border-left:3px solid var(--mint);border-radius:15px;background:linear-gradient(135deg,rgba(130,247,202,.08),rgba(18,36,58,.68));animation:messageIn .3s ease-out both}
+    .agent-notification[hidden]{display:none}
+    .notification-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mint);font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    .notification-head span{color:var(--subtle);font-size:.68rem}
+    .agent-notification h3{margin:2px 0 0;font-size:1rem}
+    .agent-notification p{margin:0;color:#d1deed;font-size:.84rem;line-height:1.5}
+    .agent-notification .notification-search{padding-top:9px;border-top:1px solid var(--line);color:var(--muted)}
     .example-note{margin:10px 1px 0;color:var(--subtle);font-size:.78rem;line-height:1.5}
     .demo-heading{max-width:790px;margin:0 auto 30px;text-align:center}
     .demo-heading h2{margin-bottom:12px}
@@ -181,7 +195,7 @@
             <p class="context-note">NAYA opens with Jordan’s saved search context. As Jordan updates the budget and priorities, NAYA carries those details forward.</p>
             <button class="button demo-button" id="continue-demo" type="button" aria-controls="demo-thread">Start the conversation</button>
             <p class="demo-status" id="demo-status" role="status" aria-live="polite">The first personal text is ready. Start the demo to see Jordan reply.</p>
-            <p class="demo-disclaimer">Interactive preview only. No real text messages are sent.</p>
+            <p class="demo-disclaimer">Interactive sample only. Calendar times and agent alert are demo data. No real texts, bookings, calendar events, or agent notifications are created.</p>
           </aside>
           <div class="day-card demo-chat" aria-label="Interactive NAYA and Jordan text conversation">
             <div class="day-card-head"><strong>Text thread</strong><span>Interactive demo</span></div>
@@ -195,8 +209,13 @@
                 <div class="message-bubble">Hi Jordan, this is NAYA with Lakeview Realty, working with Dana Brooks. You were looking for a 5-bedroom, 4-bath home near Huntersville around $700,000. Still looking, or have your plans changed?</div>
               </div>
             </div>
-            <p class="reply-note" id="demo-handoff" hidden>Jordan’s reply pauses the scheduled follow-up. NAYA keeps the original search in context, captures the updated budget and need for a yard, then passes the next step to Dana.</p>
-            <p class="example-note">Sample lead and messages. Real outreach follows agent approval, saved cadence, and recorded permissions.</p>
+            <aside class="agent-notification" id="agent-notification" aria-live="polite" hidden>
+              <div class="notification-head"><strong>Agent notification preview</strong><span>Demo alert · Dana Brooks</span></div>
+              <h3>Buyer consultation booked</h3>
+              <p><strong>Jordan Lee</strong> · <span id="booking-time"></span></p>
+              <p class="notification-search">Updated search: 5 bedrooms · 4 bathrooms · Huntersville · up to $750,000 · yard required</p>
+            </aside>
+            <p class="example-note">Sample lead, sample calendar openings, and a simulated agent alert. Real outreach and appointments require the agent’s configured approval, calendar, and consent settings.</p>
           </div>
         </div>
       </div>
@@ -275,7 +294,8 @@
       const thread = document.getElementById('demo-thread');
       const button = document.getElementById('continue-demo');
       const status = document.getElementById('demo-status');
-      const handoff = document.getElementById('demo-handoff');
+      const notification = document.getElementById('agent-notification');
+      const bookingTime = document.getElementById('booking-time');
       const firstMessage = thread.firstElementChild.cloneNode(true);
       const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
@@ -283,10 +303,14 @@
         { type: 'wait', text: 'Waiting for Jordan’s reply…', delay: 1200 },
         { sender: 'Jordan', direction: 'incoming', label: 'Reply received', text: 'We’re still looking around Huntersville, but our budget is closer to $750,000 now. A yard is a must.' },
         { type: 'wait', text: 'NAYA is using Jordan’s saved context…', delay: 650 },
-        { sender: 'NAYA', direction: 'outgoing', label: 'Text · reply', text: 'Thanks for the update. I’ll let Dana Brooks know the budget is closer to $750,000 and that you need a yard in Huntersville. Would you like her to follow up next week?' },
-        { sender: 'Jordan', direction: 'incoming', label: 'Reply', text: 'Yes, next week works.' },
-        { type: 'wait', text: 'NAYA is noting Jordan’s next step…', delay: 650 },
-        { sender: 'NAYA', direction: 'outgoing', label: 'Text · reply', text: 'Perfect. I’ll pass that along to Dana Brooks.' }
+        { sender: 'NAYA', direction: 'outgoing', label: 'Text · reply', text: 'Thanks for the update. I’ll make sure Dana has your new $750,000 budget and yard requirement. Would a 30-minute buyer consultation next week help you plan the search?' },
+        { sender: 'Jordan', direction: 'incoming', label: 'Reply', text: 'Yes, what times are available?' },
+        { type: 'wait', text: 'NAYA is checking Dana’s calendar…', delay: 850 },
+        { sender: 'NAYA', direction: 'outgoing', label: 'Text · reply', text: 'Dana has two openings for a 30-minute buyer consultation. Which works better for you?' },
+        { type: 'slots', options: [
+          { label: 'Tuesday, Dec 8 · 4:30 PM ET', confirmation: 'Tuesday at 4:30 PM works for me.', time: 'Tuesday, December 8, 2026 · 4:30 PM ET' },
+          { label: 'Thursday, Dec 10 · 5:00 PM ET', confirmation: 'Thursday at 5:00 PM works for me.', time: 'Thursday, December 10, 2026 · 5:00 PM ET' }
+        ] }
       ];
 
       function addMessage(item) {
@@ -320,11 +344,61 @@
         return wait;
       }
 
+      async function completeBooking(option, selected, choices) {
+        if (selected.disabled) return;
+        choices.forEach(choice => {
+          choice.disabled = true;
+          choice.setAttribute('aria-pressed', choice === selected ? 'true' : 'false');
+        });
+        addMessage({ sender: 'Jordan', direction: 'incoming', label: 'Time selected', text: option.confirmation });
+        status.textContent = 'Jordan selected a time. NAYA is confirming the appointment…';
+        const wait = addWait({ text: 'NAYA is confirming with Dana…' });
+        await sleep(700);
+        wait.remove();
+        addMessage({
+          sender: 'NAYA',
+          direction: 'outgoing',
+          label: 'Text · confirmation',
+          text: 'You’re booked for ' + option.time + ' for a 30-minute buyer consultation with Dana. I’ve shared your updated search details with her.'
+        });
+        bookingTime.textContent = option.time;
+        notification.hidden = false;
+        status.textContent = 'Sample appointment confirmed. Dana’s agent notification preview is below.';
+        button.disabled = false;
+        button.dataset.complete = 'true';
+        button.textContent = 'Replay conversation';
+        notification.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function showTimeOptions(item) {
+        const panel = document.createElement('div');
+        panel.className = 'slot-options';
+        panel.setAttribute('aria-label', 'Sample appointment times');
+        const heading = document.createElement('strong');
+        heading.textContent = 'Sample openings in Dana’s calendar';
+        const note = document.createElement('p');
+        note.textContent = 'Choose a time to continue the demo · Eastern Time';
+        panel.append(heading, note);
+        const choices = item.options.map(option => {
+          const choice = document.createElement('button');
+          choice.className = 'slot-choice';
+          choice.type = 'button';
+          choice.textContent = option.label;
+          choice.addEventListener('click', () => completeBooking(option, choice, choices));
+          panel.append(choice);
+          return choice;
+        });
+        thread.append(panel);
+        status.textContent = 'Choose one of the sample times in the conversation.';
+        button.textContent = 'Choose a time above';
+      }
+
       button.addEventListener('click', async () => {
         if (button.disabled) return;
         if (button.dataset.complete === 'true') {
           thread.replaceChildren(firstMessage.cloneNode(true));
-          handoff.hidden = true;
+          notification.hidden = true;
+          bookingTime.textContent = '';
           button.dataset.complete = 'false';
         }
 
@@ -338,6 +412,9 @@
             const wait = addWait(item);
             await sleep(item.delay);
             wait.remove();
+          } else if (item.type === 'slots') {
+            showTimeOptions(item);
+            return;
           } else {
             addMessage(item);
             status.textContent = item.sender === 'Jordan'
@@ -346,12 +423,6 @@
             await sleep(650);
           }
         }
-
-        handoff.hidden = false;
-        status.textContent = 'Conversation complete. NAYA captured Jordan’s updated needs and next step for Dana.';
-        button.disabled = false;
-        button.dataset.complete = 'true';
-        button.textContent = 'Replay conversation';
       });
     })();
   </script>
