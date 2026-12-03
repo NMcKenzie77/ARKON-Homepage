@@ -46,15 +46,20 @@
     .thread-person strong{display:block;font-size:.97rem}
     .thread-person small{display:block;color:var(--muted);font-size:.82rem}
     .sms-label{margin:5px 0 9px;color:var(--blue);font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-    .sms-bubble{max-width:95%;margin-left:auto;padding:14px 16px;border:1px solid rgba(130,247,202,.34);border-radius:18px 18px 5px 18px;background:linear-gradient(135deg,rgba(103,216,255,.15),rgba(130,247,202,.12));color:var(--text);font-size:.96rem;line-height:1.58}
-    .sms-meta{margin:7px 3px 0;text-align:right;color:var(--subtle);font-size:.8rem}
-    .wait-state{display:flex;align-items:center;gap:11px;margin-top:19px;padding:13px 14px;border:1px solid rgba(130,247,202,.24);border-radius:15px;background:rgba(130,247,202,.055)}
-    .wait-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(130,247,202,.45);animation:waitPulse 2s infinite}
-    .wait-state strong{display:block;color:var(--text);font-size:.9rem}
-    .wait-state small{display:block;color:var(--muted);font-size:.82rem}
-    @keyframes waitPulse{70%{box-shadow:0 0 0 9px rgba(130,247,202,0)}100%{box-shadow:0 0 0 0 rgba(130,247,202,0)}}
-    .reply-note{margin:15px 1px 0;color:#c2cfe1;font-size:.88rem;line-height:1.6}
-    .example-note{margin:11px 1px 0;color:var(--subtle);font-size:.8rem;line-height:1.5}
+    .thread-log{display:grid;gap:11px;padding-top:16px}
+    .message{max-width:94%;display:grid;gap:4px}
+    .message.outgoing{justify-self:end}
+    .message.incoming{justify-self:start}
+    .message-byline{display:flex;align-items:center;gap:8px;color:var(--subtle);font-size:.76rem}
+    .message.outgoing .message-byline{justify-content:flex-end}
+    .message-byline strong{color:var(--muted);font-size:.79rem}
+    .message-bubble{padding:11px 14px;border:1px solid var(--line);border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.055);color:var(--text);font-size:.91rem;line-height:1.5}
+    .message.outgoing .message-bubble{border-color:rgba(103,216,255,.32);border-radius:16px 16px 5px 16px;background:linear-gradient(135deg,rgba(103,216,255,.15),rgba(130,247,202,.11))}
+    .wait-state{display:flex;align-items:center;justify-content:center;gap:9px;margin:3px 0;color:var(--subtle);font-size:.78rem}
+    .wait-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(130,247,202,.45);animation:waitPulse 2s infinite}
+    @keyframes waitPulse{70%{box-shadow:0 0 0 8px rgba(130,247,202,0)}100%{box-shadow:0 0 0 0 rgba(130,247,202,0)}}
+    .reply-note{margin:14px 1px 0;padding:12px 13px;border:1px solid rgba(130,247,202,.2);border-radius:14px;background:rgba(130,247,202,.045);color:#c2cfe1;font-size:.86rem;line-height:1.55}
+    .example-note{margin:10px 1px 0;color:var(--subtle);font-size:.78rem;line-height:1.5}
     .section{width:min(var(--max),calc(100% - 40px));margin:0 auto;padding:82px 0;border-top:1px solid var(--line)}
     .section-heading{max-width:760px;margin-bottom:34px}
     h2{max-width:900px;margin-bottom:15px;font-size:clamp(2rem,4vw,3.5rem);line-height:1.05}
@@ -131,21 +136,37 @@
           <p class="fine">You choose who to revisit. NAYA follows the settings you enable, respects recorded permissions and outreach hours, and brings replies needing your judgment back to you.</p>
         </div>
 
-        <aside class="day-card" aria-label="Illustrative NAYA text follow-up and waiting state">
-          <div class="day-card-head"><strong>From an old lead to a live conversation</strong><span>Example</span></div>
+        <aside class="day-card" aria-label="Illustrative text conversation between NAYA and Jordan Lee">
+          <div class="day-card-head"><strong>NAYA reopens the conversation</strong><span>Example exchange</span></div>
           <div class="thread-person">
             <div class="avatar" aria-hidden="true">JL</div>
-            <div><strong>Jordan Lee</strong><small>Past buyer · agent-approved follow-up</small></div>
+            <div><strong>Jordan Lee</strong><small>Past buyer · follow-up approved by agent</small></div>
           </div>
-          <p class="sms-label">NAYA · text message</p>
-          <div class="sms-bubble">Hi Jordan, this is NAYA with [Brokerage], working with [Agent]. You reached out about buying a home a while back. Is that still something you’re considering?</div>
-          <p class="sms-meta">Sent · just now</p>
-          <div class="wait-state" role="status">
-            <span class="wait-dot" aria-hidden="true"></span>
-            <div><strong>Waiting for Jordan’s response</strong><small>Any next touch follows the agent’s saved cadence.</small></div>
+          <div class="thread-log" aria-label="Example text conversation">
+            <div class="message outgoing">
+              <div class="message-byline"><strong>NAYA</strong><span>Text · sent</span></div>
+              <div class="message-bubble">Hi Jordan, this is NAYA with [Brokerage], working with [Agent]. You reached out about buying a home a while back. Is that still something you’re considering?</div>
+            </div>
+            <div class="wait-state" role="status"><span class="wait-dot" aria-hidden="true"></span><span>Waiting for a reply</span></div>
+            <div class="message incoming">
+              <div class="message-byline"><strong>Jordan</strong><span>Reply received</span></div>
+              <div class="message-bubble">Maybe. We paused while I changed jobs, but I may be ready to look again this spring.</div>
+            </div>
+            <div class="message outgoing">
+              <div class="message-byline"><strong>NAYA</strong><span>Text · reply</span></div>
+              <div class="message-bubble">That makes sense. Would you like me to let [Agent] know you may be ready to pick things back up in the spring?</div>
+            </div>
+            <div class="message incoming">
+              <div class="message-byline"><strong>Jordan</strong><span>Reply</span></div>
+              <div class="message-bubble">Yes, that would be helpful.</div>
+            </div>
+            <div class="message outgoing">
+              <div class="message-byline"><strong>NAYA</strong><span>Text · reply</span></div>
+              <div class="message-bubble">I’ll pass that along to [Agent] so they have the context.</div>
+            </div>
           </div>
-          <p class="reply-note">When Jordan replies, the pending follow-up pauses and NAYA continues in this text thread. If the reply needs your judgment, NAYA brings it back to you.</p>
-          <p class="example-note">Illustrative message. A real follow-up depends on the agent’s approval, saved cadence, and recorded permissions.</p>
+          <p class="reply-note">Jordan’s reply pauses the scheduled follow-up. NAYA continues in this text thread and brings the timing back to [Agent].</p>
+          <p class="example-note">Illustrative exchange. Real outreach follows agent approval, the saved cadence, and recorded permissions.</p>
         </aside>
       </div>
     </section>
