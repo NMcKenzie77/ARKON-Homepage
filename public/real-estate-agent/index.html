@@ -28,7 +28,7 @@
     .nav-cta:focus-visible,.button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
     .hero{position:relative;min-height:82svh;padding:142px 0 76px;overflow:hidden}
     .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(circle at center,black,transparent 75%);opacity:.22}
-    .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.86fr);gap:42px;align-items:center}
+    .hero-grid{position:relative;display:block;max-width:900px;margin:0 auto;text-align:center}.hero-copy{margin:0 auto}.hero-copy h1,.hero-copy .lede,.hero-copy .fine{margin-left:auto;margin-right:auto}.hero-copy .actions{justify-content:center}
     .eyebrow{margin:0 0 16px;color:var(--blue);font-size:.78rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
     h1,h2,h3,p{margin-top:0}
     h1,h2{font-weight:800;letter-spacing:-.06em}
@@ -59,7 +59,44 @@
     .wait-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(130,247,202,.45);animation:waitPulse 2s infinite}
     @keyframes waitPulse{70%{box-shadow:0 0 0 8px rgba(130,247,202,0)}100%{box-shadow:0 0 0 0 rgba(130,247,202,0)}}
     .reply-note{margin:14px 1px 0;padding:12px 13px;border:1px solid rgba(130,247,202,.2);border-radius:14px;background:rgba(130,247,202,.045);color:#c2cfe1;font-size:.86rem;line-height:1.55}
+    .slot-options{display:grid;gap:9px;margin:12px 0 4px;padding:15px;border:1px solid var(--line-strong);border-radius:16px;background:rgba(12,27,45,.9);animation:messageIn .28s ease-out both}
+    .slot-options strong{font-size:.9rem}
+    .slot-options p{margin:0 0 2px;color:var(--muted);font-size:.78rem}
+    .slot-choice{width:100%;padding:11px 13px;border:1px solid rgba(103,216,255,.34);border-radius:12px;background:rgba(103,216,255,.08);color:var(--text);text-align:left;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    .slot-choice:hover,.slot-choice:focus-visible{border-color:var(--mint);background:rgba(130,247,202,.12);transform:translateY(-1px);outline:none}
+    .slot-choice:disabled{cursor:default;opacity:.58}
+    .slot-choice[aria-pressed="true"]{border-color:var(--mint);background:rgba(130,247,202,.16);opacity:1}
+    .agent-notification{display:grid;gap:9px;margin:14px 1px 0;padding:16px;border:1px solid rgba(130,247,202,.28);border-left:3px solid var(--mint);border-radius:15px;background:linear-gradient(135deg,rgba(130,247,202,.08),rgba(18,36,58,.68));animation:messageIn .3s ease-out both}
+    .agent-notification[hidden]{display:none}
+    .notification-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mint);font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    .notification-head span{color:var(--subtle);font-size:.68rem}
+    .agent-notification h3{margin:2px 0 0;font-size:1rem}
+    .agent-notification p{margin:0;color:#d1deed;font-size:.84rem;line-height:1.5}
+    .agent-notification .notification-search{padding-top:9px;border-top:1px solid var(--line);color:var(--muted)}
     .example-note{margin:10px 1px 0;color:var(--subtle);font-size:.78rem;line-height:1.5}
+    .demo-heading{max-width:790px;margin:0 auto 30px;text-align:center}
+    .demo-heading h2{margin-bottom:12px}
+    .demo-heading>p:not(.eyebrow){color:var(--muted);font-size:1.04rem}
+    .demo-grid{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(380px,1.28fr);gap:18px;align-items:start}
+    .demo-context{padding:22px;border:1px solid var(--line-strong);border-radius:24px;background:radial-gradient(circle at top left,rgba(103,216,255,.12),transparent 52%),linear-gradient(155deg,rgba(18,36,58,.88),rgba(10,20,36,.9));box-shadow:var(--shadow)}
+    .demo-context-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--blue);font-size:.74rem;font-weight:850;letter-spacing:.1em}
+    .approved-tag{padding:5px 8px;border:1px solid rgba(130,247,202,.26);border-radius:999px;color:var(--mint);font-size:.66rem;white-space:nowrap}
+    .demo-context h3{margin:14px 0 4px;font-size:1.35rem;letter-spacing:-.03em}
+    .context-intro{margin:0;color:var(--muted);font-size:.88rem}
+    .lead-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0;padding:0;list-style:none}
+    .lead-facts li{display:grid;gap:2px;padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+    .lead-facts strong{font-size:.97rem;color:var(--text)}
+    .lead-facts span{color:var(--subtle);font-size:.75rem}
+    .context-note{margin:0 0 16px;color:#c2cfe1;font-size:.86rem;line-height:1.5}
+    .demo-button{width:100%;min-height:46px;cursor:pointer}
+    .demo-button:disabled{cursor:wait;filter:saturate(.65)}
+    .demo-status{min-height:42px;margin:12px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
+    .demo-disclaimer{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--subtle);font-size:.74rem;line-height:1.45}
+    .demo-chat{min-width:0}
+    .message{animation:messageIn .28s ease-out both}
+    @keyframes messageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:980px){.demo-grid{grid-template-columns:1fr}.demo-context{max-width:none}.lead-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:680px){.demo-grid{gap:14px}.lead-facts{grid-template-columns:1fr 1fr}.demo-context{padding:18px}.demo-chat{padding:18px}}
     .section{width:min(var(--max),calc(100% - 40px));margin:0 auto;padding:82px 0;border-top:1px solid var(--line)}
     .section-heading{max-width:760px;margin-bottom:34px}
     h2{max-width:900px;margin-bottom:15px;font-size:clamp(2rem,4vw,3.5rem);line-height:1.05}
@@ -93,7 +130,7 @@
     .foot-row{display:flex;justify-content:space-between;gap:20px;padding-top:20px;border-top:1px solid var(--line)}
     .foot-row a{color:var(--muted)}
     .mobile-menu{display:none}.mobile-menu summary{display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.055);list-style:none;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.menu-icon{position:relative;width:18px;height:14px}.menu-icon::before,.menu-icon::after,.menu-icon i{position:absolute;left:0;width:18px;height:2px;border-radius:999px;background:currentColor;content:"";transition:transform .18s ease,top .18s ease,opacity .18s ease}.menu-icon::before{top:0}.menu-icon i{top:6px}.menu-icon::after{top:12px}.mobile-menu[open] .menu-icon::before{top:6px;transform:rotate(45deg)}.mobile-menu[open] .menu-icon i{opacity:0}.mobile-menu[open] .menu-icon::after{top:6px;transform:rotate(-45deg)}.mobile-site-navigation{position:fixed;top:88px;right:10px;width:min(420px,calc(100% - 20px));max-height:calc(100dvh - 102px);overflow-y:auto;padding:18px;border:1px solid var(--line-strong);border-radius:26px;background:radial-gradient(circle at top right,rgba(103,216,255,.12),transparent 44%),rgba(7,13,26,.98);box-shadow:0 30px 90px rgba(0,0,0,.52)}.mobile-site-navigation strong{display:block;margin-bottom:8px;color:var(--subtle);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}.mobile-site-navigation a{display:flex;min-height:46px;align-items:center;justify-content:space-between;padding:0 14px;border:1px solid transparent;border-radius:15px;color:var(--muted);background:rgba(255,255,255,.025);font-size:.94rem;font-weight:700}.mobile-site-navigation a+a{margin-top:6px}.mobile-site-navigation a:hover{border-color:var(--line-strong);color:var(--text);background:rgba(103,216,255,.08)}.mobile-site-navigation .mobile-menu-cta{justify-content:center;margin-top:16px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--mint));color:#06111f;font-weight:850}
-    @media(max-width:900px){.desktop-nav{gap:13px;font-size:.86rem}.brand svg{width:145px}.hero-grid{grid-template-columns:1fr;gap:34px}.hero{min-height:0;padding-top:130px}.day-card{max-width:700px}.human{grid-template-columns:1fr;gap:16px}}
+    @media(max-width:900px){.desktop-nav{gap:13px;font-size:.86rem}.brand svg{width:145px}.hero-grid{max-width:900px;margin:0 auto}.hero{min-height:0;padding-top:130px}.day-card{max-width:none}.human{grid-template-columns:1fr;gap:16px}}
     @media(max-width:780px){.desktop-nav,.site-header>.nav-cta{display:none}.mobile-menu{display:block}.site-header{z-index:120;padding-right:10px}.mobile-site-navigation{top:88px}}
     @media(max-width:680px){.wrap{width:calc(100% - 28px)}.site-header{top:10px;width:calc(100% - 20px);height:64px;padding:0 8px 0 12px}.brand svg{width:min(130px,38vw)}.hero{padding:112px 0 54px}.hero-grid{gap:26px}h1{font-size:clamp(2.65rem,12vw,3.7rem)}.lede{font-size:1rem}.actions{display:grid}.actions .button{width:100%}.day-card{padding:18px;border-radius:22px}.day-card-head{align-items:flex-start;flex-direction:column;gap:8px}.sms-bubble{max-width:100%;font-size:.92rem}.section{width:calc(100% - 28px);padding:60px 0}.work-list,.steps,.faq-list{grid-template-columns:1fr}.human{padding:22px}.closing{grid-template-columns:1fr;padding:23px}.closing .eyebrow,.closing h2,.closing p,.closing .button{grid-column:1;grid-row:auto}.closing .button{justify-self:start}.foot-row{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -126,48 +163,61 @@
     <section class="wrap hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">For agents with a database full of past conversations</p>
+          <p class="eyebrow">For real estate agents with a database full of past conversations</p>
           <h1>Your next client may already be in your database.</h1>
-          <p class="lede">Buyers who went quiet. Sellers who paused. Open-house visitors you meant to call back. Choose the older contacts worth revisiting. NAYA brings their history forward and can follow up according to your cadence and each contact's recorded permissions.</p>
+          <p class="lede">Reconnect with buyers who paused, sellers who never listed, and open-house visitors you meant to call back. NAYA brings their history forward and follows up according to your cadence and each contact’s recorded permissions.</p>
           <div class="actions">
-            <a class="button" href="/#demo">See how ARKON re-engages old leads</a>
-            <a class="button outline" href="#help">How it works</a>
+            <a class="button" href="#how-it-works">See NAYA in action</a>
+            <a class="button outline" href="#help">Explore the opportunity in your contacts</a>
           </div>
-          <p class="fine">You choose who to revisit. NAYA follows the settings you enable, respects recorded permissions and outreach hours, and brings replies needing your judgment back to you.</p>
+          <p class="fine">You choose who to revisit. NAYA follows the settings you enable and brings replies needing your judgment back to you.</p>
         </div>
-
-        <aside class="day-card" aria-label="Illustrative text conversation between NAYA and Jordan Lee">
-          <div class="day-card-head"><strong>NAYA reopens the conversation</strong><span>Example exchange</span></div>
-          <div class="thread-person">
-            <div class="avatar" aria-hidden="true">JL</div>
-            <div><strong>Jordan Lee</strong><small>Past buyer · follow-up approved by agent</small></div>
+      </div>
+    </section>
+    <section class="section demo-section" id="how-it-works">
+      <div class="wrap">
+        <div class="demo-heading">
+          <p class="eyebrow">See how it works</p>
+          <h2>A personal text, based on what Jordan actually told the agent.</h2>
+          <p>Start the demo to watch NAYA reach out, wait for Jordan’s reply, respond to the updated search, and pass the next step to the agent.</p>
+        </div>
+        <div class="demo-grid">
+          <aside class="demo-context" aria-label="Jordan's saved home search details">
+            <div class="demo-context-top"><span>PAST BUYER</span><span class="approved-tag">AGENT APPROVED</span></div>
+            <h3>Jordan Lee</h3>
+            <p class="context-intro">Search details from the earlier conversation</p>
+            <ul class="lead-facts">
+              <li><strong>5</strong><span>bedrooms</span></li>
+              <li><strong>4</strong><span>bathrooms</span></li>
+              <li><strong>Huntersville</strong><span>area</span></li>
+              <li><strong>$700k</strong><span>approx. budget</span></li>
+            </ul>
+            <p class="context-note">NAYA opens with Jordan’s saved search context. As Jordan updates the budget and priorities, NAYA carries those details forward.</p>
+            <button class="button demo-button" id="continue-demo" type="button" aria-controls="demo-thread">Start the conversation</button>
+            <p class="demo-status" id="demo-status" role="status" aria-live="polite">The first personal text is ready. Start the demo to see Jordan reply.</p>
+            <p class="demo-disclaimer">Interactive sample only. Calendar times and agent alert are demo data. No real texts, bookings, calendar events, or agent notifications are created.</p>
+          </aside>
+          <div class="day-card demo-chat" aria-label="Interactive NAYA and Jordan text conversation">
+            <div class="day-card-head"><strong>Text thread</strong><span>Interactive demo</span></div>
+            <div class="thread-person">
+              <div class="avatar" aria-hidden="true">JL</div>
+              <div><strong>Jordan Lee</strong><small>Past buyer · follow-up approved by agent</small></div>
+            </div>
+            <div class="thread-log" id="demo-thread" aria-label="Text messages" aria-live="polite">
+              <div class="message outgoing">
+                <div class="message-byline"><strong>NAYA</strong><span>Text · sent</span></div>
+                <div class="message-bubble">Hi Jordan, this is NAYA with Lakeview Realty, working with Dana Brooks. You were looking for a 5-bedroom, 4-bath home near Huntersville around $700,000. Still looking, or have your plans changed?</div>
+              </div>
+            </div>
+            <aside class="agent-notification" id="agent-notification" aria-live="polite" hidden>
+              <div class="notification-head"><strong>Agent notification preview</strong><span>Demo alert · Dana Brooks</span></div>
+              <h3>Buyer consultation booked</h3>
+              <p><strong>Jordan Lee</strong> · <span id="booking-time"></span></p>
+              <p class="notification-search">Updated search: 5 bedrooms · 4 bathrooms · Huntersville · up to $750,000 · yard required</p>
+            </aside>
+            <p class="example-note">Sample lead, sample calendar openings, and a simulated agent alert. Real outreach and appointments require the agent’s configured approval, calendar, and consent settings.</p>
           </div>
-          <div class="thread-log" aria-label="Example text conversation">
-            <div class="message outgoing">
-              <div class="message-byline"><strong>NAYA</strong><span>Text · sent</span></div>
-              <div class="message-bubble">Hi Jordan, this is NAYA with Lakeview Realty, working with Dana Brooks. You were looking for a 5-bedroom, 4-bath home near Huntersville around $700,000. Still looking, or have your plans changed?</div>
-            </div>
-            <div class="wait-state" role="status"><span class="wait-dot" aria-hidden="true"></span><span>Waiting for a reply</span></div>
-            <div class="message incoming">
-              <div class="message-byline"><strong>Jordan</strong><span>Reply received</span></div>
-              <div class="message-bubble">We’re still looking around Huntersville, but our budget is closer to $750,000 now. A yard is a must.</div>
-            </div>
-            <div class="message outgoing">
-              <div class="message-byline"><strong>NAYA</strong><span>Text · reply</span></div>
-              <div class="message-bubble">Thanks for the update. I’ll let Dana Brooks know the budget is closer to $750,000 and that you need a yard in Huntersville. Would you like her to follow up next week?</div>
-            </div>
-            <div class="message incoming">
-              <div class="message-byline"><strong>Jordan</strong><span>Reply</span></div>
-              <div class="message-bubble">Yes, next week works.</div>
-            </div>
-            <div class="message outgoing">
-              <div class="message-byline"><strong>NAYA</strong><span>Text · reply</span></div>
-              <div class="message-bubble">Perfect. I’ll pass that along to Dana Brooks.</div>
-            </div>
-          </div>
-          <p class="reply-note">Jordan’s reply pauses the scheduled follow-up. NAYA keeps the original search in context, captures the updated budget and need for a yard, then passes the next step to Dana.</p>
-          <p class="example-note">Illustrative exchange. Real outreach follows agent approval, the saved cadence, and recorded permissions.</p>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -239,5 +289,142 @@
   <footer class="wrap">
     <div class="foot-row"><span>© 2026 ARKON Systems · Support for real estate agents and teams</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div>
   </footer>
+  <script>
+    (() => {
+      const thread = document.getElementById('demo-thread');
+      const button = document.getElementById('continue-demo');
+      const status = document.getElementById('demo-status');
+      const notification = document.getElementById('agent-notification');
+      const bookingTime = document.getElementById('booking-time');
+      const firstMessage = thread.firstElementChild.cloneNode(true);
+      const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+
+      const messages = [
+        { type: 'wait', text: 'Waiting for Jordan’s reply…', delay: 1200 },
+        { sender: 'Jordan', direction: 'incoming', label: 'Reply received', text: 'We’re still looking around Huntersville, but our budget is closer to $750,000 now. A yard is a must.' },
+        { type: 'wait', text: 'NAYA is using Jordan’s saved context…', delay: 650 },
+        { sender: 'NAYA', direction: 'outgoing', label: 'Text · reply', text: 'Thanks for the update. I’ll make sure Dana has your new $750,000 budget and yard requirement. Would a 30-minute buyer consultation next week help you plan the search?' },
+        { sender: 'Jordan', direction: 'incoming', label: 'Reply', text: 'Yes, what times are available?' },
+        { type: 'wait', text: 'NAYA is checking Dana’s calendar…', delay: 850 },
+        { sender: 'NAYA', direction: 'outgoing', label: 'Text · reply', text: 'Dana has two openings for a 30-minute buyer consultation. Which works better for you?' },
+        { type: 'slots', options: [
+          { label: 'Tuesday, Dec 8 · 4:30 PM ET', confirmation: 'Tuesday at 4:30 PM works for me.', time: 'Tuesday, December 8, 2026 · 4:30 PM ET' },
+          { label: 'Thursday, Dec 10 · 5:00 PM ET', confirmation: 'Thursday at 5:00 PM works for me.', time: 'Thursday, December 10, 2026 · 5:00 PM ET' }
+        ] }
+      ];
+
+      function addMessage(item) {
+        const message = document.createElement('div');
+        message.className = 'message ' + item.direction;
+        const byline = document.createElement('div');
+        byline.className = 'message-byline';
+        const sender = document.createElement('strong');
+        sender.textContent = item.sender;
+        const label = document.createElement('span');
+        label.textContent = item.label;
+        byline.append(sender, label);
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.textContent = item.text;
+        message.append(byline, bubble);
+        thread.append(message);
+      }
+
+      function addWait(item) {
+        const wait = document.createElement('div');
+        wait.className = 'wait-state demo-wait';
+        wait.setAttribute('role', 'status');
+        const dot = document.createElement('span');
+        dot.className = 'wait-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.textContent = item.text;
+        wait.append(dot, label);
+        thread.append(wait);
+        return wait;
+      }
+
+      async function completeBooking(option, selected, choices) {
+        if (selected.disabled) return;
+        choices.forEach(choice => {
+          choice.disabled = true;
+          choice.setAttribute('aria-pressed', choice === selected ? 'true' : 'false');
+        });
+        addMessage({ sender: 'Jordan', direction: 'incoming', label: 'Time selected', text: option.confirmation });
+        status.textContent = 'Jordan selected a time. NAYA is confirming the appointment…';
+        const wait = addWait({ text: 'NAYA is confirming with Dana…' });
+        await sleep(700);
+        wait.remove();
+        addMessage({
+          sender: 'NAYA',
+          direction: 'outgoing',
+          label: 'Text · confirmation',
+          text: 'You’re booked for ' + option.time + ' for a 30-minute buyer consultation with Dana. I’ve shared your updated search details with her.'
+        });
+        bookingTime.textContent = option.time;
+        notification.hidden = false;
+        status.textContent = 'Sample appointment confirmed. Dana’s agent notification preview is below.';
+        button.disabled = false;
+        button.dataset.complete = 'true';
+        button.textContent = 'Replay conversation';
+        notification.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function showTimeOptions(item) {
+        const panel = document.createElement('div');
+        panel.className = 'slot-options';
+        panel.setAttribute('aria-label', 'Sample appointment times');
+        const heading = document.createElement('strong');
+        heading.textContent = 'Sample openings in Dana’s calendar';
+        const note = document.createElement('p');
+        note.textContent = 'Choose a time to continue the demo · Eastern Time';
+        panel.append(heading, note);
+        const choices = item.options.map(option => {
+          const choice = document.createElement('button');
+          choice.className = 'slot-choice';
+          choice.type = 'button';
+          choice.textContent = option.label;
+          choice.addEventListener('click', () => completeBooking(option, choice, choices));
+          panel.append(choice);
+          return choice;
+        });
+        thread.append(panel);
+        status.textContent = 'Choose one of the sample times in the conversation.';
+        button.textContent = 'Choose a time above';
+      }
+
+      button.addEventListener('click', async () => {
+        if (button.disabled) return;
+        if (button.dataset.complete === 'true') {
+          thread.replaceChildren(firstMessage.cloneNode(true));
+          notification.hidden = true;
+          bookingTime.textContent = '';
+          button.dataset.complete = 'false';
+        }
+
+        button.disabled = true;
+        button.textContent = 'Conversation in progress…';
+        status.textContent = 'NAYA has sent the personal check-in. Watch for Jordan’s reply.';
+
+        for (const item of messages) {
+          if (item.type === 'wait') {
+            status.textContent = item.text;
+            const wait = addWait(item);
+            await sleep(item.delay);
+            wait.remove();
+          } else if (item.type === 'slots') {
+            showTimeOptions(item);
+            return;
+          } else {
+            addMessage(item);
+            status.textContent = item.sender === 'Jordan'
+              ? 'Jordan replied. The scheduled follow-up pauses.'
+              : 'NAYA is replying in the same text thread.';
+            await sleep(650);
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
