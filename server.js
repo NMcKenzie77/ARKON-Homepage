@@ -814,7 +814,7 @@ createServer(async (req, res) => {
 
   const requestedPath = normalizedPath(reqUrl);
   const isStandaloneFunnel = requestedPath === EMBEDDABLE_FUNNEL_PATH;
-  const isKnownRoute = Boolean(seoPages[requestedPath]) || isStandaloneFunnel;
+  const isKnownRoute = Boolean(seoPages[requestedPath]) || isStandaloneFunnel || isDemoLanding;
   const route = isKnownRoute ? requestedPath : '/';
 
   if (pathname === '/robots.txt') {
@@ -855,7 +855,7 @@ createServer(async (req, res) => {
 
   if (ext === '.html') {
     const rawHtml = readFileSync(filePath, 'utf8');
-    const html = isStandaloneFunnel
+    const html = (isStandaloneFunnel || isDemoLanding)
       ? rawHtml
       : injectCrawlableContent(
           injectCrawlableStyles(
