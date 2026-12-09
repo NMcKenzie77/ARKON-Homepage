@@ -151,12 +151,6 @@ function applySecurityHeaders(req, res) {
   const requestPath = normalizedPath(req.url || '/');
   const isEmbeddableFunnel = requestPath === EMBEDDABLE_FUNNEL_PATH;
   const funnelFrameAncestors = [
-    'https://gohighlevel.com',
-    'https://*.gohighlevel.com',
-    'https://msgsndr.com',
-    'https://*.msgsndr.com',
-    'https://leadconnectorhq.com',
-    'https://*.leadconnectorhq.com',
     'https://arkonsysai.com',
     'https://*.arkonsysai.com'
   ].join(' ');
