@@ -289,80 +289,37 @@ function consumeDemoRateLimit(req) {
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
-async function sendWithResend({ from, to, replyTo, subject, text }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return false;
+async function sendDemoRequestToCrm(payload) {
+  const intakeUrl = process.env.ARKON_SALESCRM_INTAKE_URL?.trim();
+  const intakeSecret = process.env.ARKON_DEMO_INTAKE_SECRET?.trim();
+  if (!intakeUrl || !intakeSecret) throw new Error('ARKON demo intake is not configured.');
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], subject, text, reply_to: replyTo })
-  });
+  let url;
+  try { url = new URL(intakeUrl); } catch { throw new Error('ARKON Sales CRM intake URL is invalid.'); }
+  if (
+    url.protocol !== 'https:'
+    || !url.hostname.startsWith('arkon-salescrm-')
+    || !url.hostname.endsWith('.up.railway.app')
+    || url.pathname !== '/api/internal/demo-intake'
+    || url.search
+    || url.username
+    || url.password
+  ) throw new Error('ARKON Sales CRM intake URL is not an approved endpoint.');
 
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    throw new Error(`Resend failed with ${response.status}: ${detail.slice(0, 300)}`);
-  }
-
-  return true;
-}
-
-async function sendWithPostmark({ from, to, replyTo, subject, text }) {
-  const token = process.env.POSTMARK_SERVER_TOKEN || process.env.POSTMARK_API_TOKEN;
-  if (!token) return false;
-
-  const response = await fetch('https://api.postmarkapp.com/email', {
+  const response = await fetch(url, {
     method: 'POST',
     headers: {
-      'x-postmark-server-token': token,
-      accept: 'application/json',
+      authorization: `Bearer ${intakeSecret}`,
       'content-type': 'application/json'
     },
-    body: JSON.stringify({ From: from, To: to, Subject: subject, TextBody: text, ReplyTo: replyTo })
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10000)
   });
-
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    throw new Error(`Postmark failed with ${response.status}: ${detail.slice(0, 300)}`);
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.ok !== true) {
+    throw new Error(`ARKON Sales CRM intake failed with status ${response.status}.`);
   }
-
-  return true;
-}
-
-async function sendDemoRequestEmail(payload, req) {
-  const to = process.env.DEMO_REQUEST_TO_EMAIL;
-  const from = process.env.DEMO_REQUEST_FROM_EMAIL;
-  const preferredProvider = cleanText(process.env.DEMO_EMAIL_PROVIDER, 30).toLowerCase();
-
-  if (!to || !from) throw new Error('Demo request email recipient or sender is not configured.');
-
-  const subject = `ARKON demo request: ${payload.businessType}`;
-  const text = [
-    'New ARKON demo request',
-    '',
-    `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
-    `Phone: ${payload.phone}`,
-    `Company name: ${payload.companyName}`,
-    `Website: ${payload.website || 'Not provided'}`,
-    `Business type: ${payload.businessType}`,
-    `Source page: ${payload.sourcePath || '/'}`,
-    `Contact consent: Yes, for this request`,
-    `Consent recorded: ${payload.consentRecordedAt}`,
-    `Privacy version: ${payload.privacyVersion}`,
-    `IP: ${getClientIp(req)}`,
-    `User agent: ${cleanText(req.headers['user-agent'], 300) || 'unknown'}`,
-    '',
-    'Message:',
-    payload.message || 'No message provided'
-  ].join('\n');
-
-  const mail = { from, to, replyTo: payload.email, subject, text };
-  if (preferredProvider === 'postmark') return sendWithPostmark(mail);
-  if (preferredProvider === 'resend') return sendWithResend(mail);
-  if (process.env.RESEND_API_KEY) return sendWithResend(mail);
-  if (process.env.POSTMARK_SERVER_TOKEN || process.env.POSTMARK_API_TOKEN) return sendWithPostmark(mail);
-  throw new Error('No email provider configured for demo requests.');
+  return result;
 }
 
 async function handleDemoRequest(req, res) {
@@ -399,8 +356,14 @@ async function handleDemoRequest(req, res) {
       return;
     }
 
+    const rawName = cleanText(body.name, 240);
+    const nameParts = rawName.split(/\\s+/).filter(Boolean);
+    const firstName = cleanText(body.firstName, 120) || nameParts.shift() || '';
+    const lastName = cleanText(body.lastName, 120) || nameParts.join(' ');
     const payload = {
-      name: cleanText(body.name, 120),
+      name: [firstName, lastName].filter(Boolean).join(' '),
+      firstName,
+      lastName,
       email: cleanText(body.email, 180).toLowerCase(),
       phone: cleanText(body.phone, 80),
       companyName: cleanText(body.companyName, 160),
@@ -410,15 +373,29 @@ async function handleDemoRequest(req, res) {
       message: cleanMessage(body.message, 2500),
       contactConsent: body.contactConsent === true,
       consentRecordedAt: cleanText(body.consentRecordedAt, 80),
-      privacyVersion: cleanText(body.privacyVersion, 30)
+      privacyVersion: cleanText(body.privacyVersion, 30),
+      smsTransactionalConsent: body.smsTransactionalConsent === true,
+      smsMarketingConsent: body.smsMarketingConsent === true,
+      smsConsentRecordedAt: cleanText(body.smsConsentRecordedAt, 80),
+      leadMetrics: {
+        quietLeadCount: cleanText(body.leadMetrics?.quietLeadCount, 40),
+        followUpTimePerLead: cleanText(body.leadMetrics?.followUpTimePerLead, 80),
+        medianHomePrice: cleanText(body.leadMetrics?.medianHomePrice, 40),
+        commissionRate: cleanText(body.leadMetrics?.commissionRate, 40),
+        closeRate: cleanText(body.leadMetrics?.closeRate, 40),
+        reengagementRate: cleanText(body.leadMetrics?.reengagementRate, 40),
+        paidLeadShare: cleanText(body.leadMetrics?.paidLeadShare, 40)
+      }
     };
 
     const consentTimestamp = Date.parse(payload.consentRecordedAt);
     const hasValidConsentTimestamp = Number.isFinite(consentTimestamp)
       && consentTimestamp <= Date.now() + (5 * 60 * 1000);
+    const smsConsentTimestamp = Date.parse(payload.smsConsentRecordedAt);
+    const hasValidSmsConsentTimestamp = !payload.smsTransactionalConsent && !payload.smsMarketingConsent
+      || (Number.isFinite(smsConsentTimestamp) && smsConsentTimestamp <= Date.now() + (5 * 60 * 1000));
     const validSourcePath = !payload.sourcePath || payload.sourcePath.startsWith('/');
-
-    const isValid = payload.name.length >= 2
+    const validPayload = payload.firstName.length >= 1
       && isValidEmail(payload.email)
       && isValidPhone(payload.phone)
       && payload.companyName.length >= 2
@@ -427,9 +404,10 @@ async function handleDemoRequest(req, res) {
       && validSourcePath
       && payload.contactConsent
       && hasValidConsentTimestamp
+      && hasValidSmsConsentTimestamp
       && payload.privacyVersion === DEMO_PRIVACY_VERSION;
 
-    if (!isValid) {
+    if (!validPayload) {
       jsonResponse(res, 400, {
         ok: false,
         message: 'Please complete all required fields and confirm contact permission.'
@@ -438,8 +416,12 @@ async function handleDemoRequest(req, res) {
     }
 
     if (!payload.sourcePath) payload.sourcePath = '/';
-    await sendDemoRequestEmail(payload, req);
-    jsonResponse(res, 200, { ok: true, message: 'Request received. We will follow up shortly.' });
+    const crmResult = await sendDemoRequestToCrm(payload);
+    jsonResponse(res, 200, {
+      ok: true,
+      message: 'Request received. We will follow up shortly.',
+      leadId: crmResult.leadId || null
+    });
   } catch (error) {
     if (error?.message === 'Request body too large') {
       jsonResponse(res, 413, { ok: false, message: 'Request body is too large.' });
@@ -450,7 +432,7 @@ async function handleDemoRequest(req, res) {
       return;
     }
 
-    console.error('Demo request failed:', error);
+    console.error('ARKON demo request failed:', error?.message || 'unknown error');
     jsonResponse(res, 500, { ok: false, message: 'Request could not be sent. Please try again.' });
   }
 }
@@ -812,6 +794,9 @@ createServer(async (req, res) => {
     '/auto-repair-shops': '/auto-repair'
   };
   const redirectTarget = routeRedirects[normalizedPath(reqUrl)];
+  const hostname = getRequestHost(req);
+  const isDemoLanding = hostname === 'demo.arkonsysai.com'
+    && (pathname === '/' || normalizedPath(reqUrl) === '/sign-up-page');
   if (redirectTarget) {
     const query = reqUrl.includes('?') ? reqUrl.slice(reqUrl.indexOf('?')) : '';
     res.writeHead(308, {
@@ -854,7 +839,7 @@ createServer(async (req, res) => {
     return;
   }
 
-  let filePath = safePath(reqUrl);
+  let filePath = isDemoLanding ? join(distDir, 'demo-sign-up.html') : safePath(reqUrl);
   if (!filePath.startsWith(distDir)) {
     res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
