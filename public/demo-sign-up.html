@@ -45,6 +45,11 @@
     button{width:100%;border:0;border-radius:10px;padding:15px;background:var(--mint);color:#07131f;font:inherit;font-weight:850;cursor:pointer}
     button:disabled{opacity:.65;cursor:wait}
     .status{min-height:1.5em;color:var(--mint);margin:10px 0 0;font-size:.92rem}
+    .completion{margin-top:18px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#091723}
+    .completion h3{margin:0 0 8px;font-size:1.45rem}
+    .completion p{color:var(--muted)}
+    .completion .book-link{display:inline-block;margin:8px 0 4px;padding:13px 18px;border-radius:10px;background:var(--mint);color:var(--navy);font-weight:850;text-decoration:none}
+    .completion .book-link:hover{filter:brightness(1.06)}
     .honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
     footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:.85rem}
     @media(max-width:820px){main{grid-template-columns:1fr;gap:12px;padding:30px 0}.intro{position:static;padding:0}.form-card{padding:20px}}
@@ -101,6 +106,7 @@
           <div class="honeypot" aria-hidden="true"><label for="companyWebsite">Company website</label><input id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
           <div class="actions"><button id="submit-button" type="submit">Send My Free Report</button><p id="status" class="status" role="status" aria-live="polite"></p></div>
         </form>
+        <div id="completion-panel" class="completion" hidden aria-live="polite"></div>
       </section>
     </main>
     <footer>ARKON SYSTEMS © 2026 ARKON Systems. <a href="https://www.arkonsysai.com/privacy">Privacy</a> · <a href="https://www.arkonsysai.com/terms">Terms</a></footer>
@@ -109,6 +115,7 @@
     const form=document.getElementById('report-form');
     const status=document.getElementById('status');
     const button=document.getElementById('submit-button');
+    const completion=document.getElementById('completion-panel');
     const roleField=document.getElementById('businessRole');
     const agentCountField=document.getElementById('agent-count-field');
     const agentCountInput=document.getElementById('activeAgentCount');
@@ -160,10 +167,35 @@
         const response=await fetch('/api/demo-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
         const result=await response.json().catch(()=>({}));
         if(!response.ok||result.ok!==true) throw new Error(result.message||'Request could not be sent.');
-        form.reset();syncAgentCount();
-        status.textContent=result.reportSent
-          ? 'Your report is on its way to your email. We’ll follow up about your ARKON action plan.'
+        form.hidden=true;
+        status.textContent='';
+        completion.hidden=false;
+        const title=document.createElement('h3');
+        title.textContent='Your report request is complete.';
+        const notice=document.createElement('p');
+        notice.textContent=result.reportSent
+          ? 'Your personalized report has been sent to your email.'
           : 'Your request is saved. Our team will follow up with your report.';
+        completion.replaceChildren(title,notice);
+        if(result.bookingUrl){
+          try{
+            const booking=new URL(result.bookingUrl);
+            const trustedHost=booking.hostname==='arkon-salescrm-production-794c06d3.up.railway.app'||booking.hostname.endsWith('.arkonsysai.com');
+            if(booking.protocol==='https:'&&trustedHost){
+              const link=document.createElement('a');
+              link.className='book-link';
+              link.href=booking.toString();
+              link.textContent='Book a 30-minute report review';
+              const note=document.createElement('p');
+              note.textContent='Choose a time directly on the ARKON CRM calendar. Prefer to read the report first? You can book later from the email.';
+              completion.append(link,note);
+            }
+          }catch{}
+        }else{
+          const note=document.createElement('p');
+          note.textContent='You can reply to your report email to arrange a review with our team.';
+          completion.append(note);
+        }
       }catch{
         status.textContent='We could not send your request. Please try again.';
       }finally{button.disabled=false}
