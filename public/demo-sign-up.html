@@ -3,38 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Get a personalized ARKON quiet-lead opportunity report for your real estate business.">
+  <meta name="description" content="Get a free ARKON opportunity report using your quiet-lead, missed-call, and coordination estimates.">
   <meta name="theme-color" content="#07131f">
-  <title>Get Your Quiet Lead Opportunity Report | ARKON</title>
+  <title>Get Your Free ARKON Opportunity Report</title>
   <style>
-    :root{color-scheme:dark;--navy:#07131f;--panel:#0e2030;--panel2:#132b3e;--mint:#8defcf;--white:#f5f8fc;--muted:#b9c8d6;--line:#294156;--danger:#ffb5ad}
+    :root{color-scheme:dark;--navy:#07131f;--panel:#0e2030;--panel2:#132b3e;--mint:#8defcf;--white:#f5f8fc;--muted:#b9c8d6;--line:#294156}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(ellipse at 85% 5%,#12354a 0,transparent 34%),var(--navy);color:var(--white);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     a{color:var(--mint)}
-    .shell{max-width:1120px;margin:auto;padding:24px}
+    .shell{max-width:1160px;margin:auto;padding:24px}
     header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0 20px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
     .mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--mint);border-radius:13px;color:var(--mint);font-weight:900}
     .eyebrow{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-    main{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(420px,1.2fr);gap:42px;align-items:start;padding:52px 0}
-    h1{font-size:clamp(2.1rem,4vw,3.5rem);line-height:1.08;letter-spacing:-.035em;margin:.3em 0}
-    .intro{position:sticky;top:24px;padding:22px 0}
-    .intro p{color:var(--muted);font-size:1.08rem}
-    .proof{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#0b1b29}
-    .proof strong{display:block;color:var(--mint);font-size:1.1rem;margin-bottom:5px}
+    main{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(420px,1.2fr);gap:42px;align-items:start;padding:46px 0}
+    h1{font-size:clamp(2.1rem,4vw,3.35rem);line-height:1.08;letter-spacing:-.035em;margin:.3em 0}
+    .intro{position:sticky;top:24px;padding:18px 0}
+    .intro p{color:var(--muted);font-size:1.06rem}
+    .report-card{margin-top:24px;padding:19px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#0e2433,#0b1b29)}
+    .report-card strong{display:block;color:var(--mint);font-size:1.02rem;margin-bottom:7px}
+    .report-card ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+    .report-card li+li{margin-top:6px}
     .form-card{background:linear-gradient(150deg,#12283a,#0c1b29);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 25px 70px #0004}
     .form-card h2{margin:0 0 5px;font-size:1.45rem}
     .hint{color:var(--muted);margin:0 0 22px;font-size:.94rem}
     form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .field{display:grid;gap:7px}
+    .field{display:grid;gap:7px;min-width:0}
     .field.full,.consents,.actions{grid-column:1/-1}
+    .field[hidden]{display:none}
     label{font-weight:650;font-size:.91rem}
-    input,select{width:100%;padding:13px 14px;border:1px solid #37546a;border-radius:10px;background:#091723;color:var(--white);font:inherit}
+    input,select{appearance:none;width:100%;min-height:48px;padding:12px 14px;border:1px solid #37546a;border-radius:10px;background-color:#091723!important;color:var(--white)!important;font:inherit;color-scheme:dark}
     input::placeholder{color:#8297a8}
     input:focus,select:focus{outline:2px solid var(--mint);outline-offset:1px}
+    option{background:#091723;color:#f5f8fc}
+    .field small{color:var(--muted);font-size:.82rem}
+    .section-label{grid-column:1/-1;margin:7px 0 -7px;padding-top:10px;border-top:1px solid var(--line);color:var(--mint);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     .consents{display:grid;gap:12px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#091723}
     .check{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-weight:400;font-size:.86rem}
-    .check input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:var(--mint)}
+    .check input{appearance:auto;width:18px;min-height:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:var(--mint)}
     .check strong{color:var(--white)}
     button{width:100%;border:0;border-radius:10px;padding:15px;background:var(--mint);color:#07131f;font:inherit;font-weight:850;cursor:pointer}
     button:disabled{opacity:.65;cursor:wait}
@@ -42,7 +48,7 @@
     .honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
     footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:.85rem}
     @media(max-width:820px){main{grid-template-columns:1fr;gap:12px;padding:30px 0}.intro{position:static;padding:0}.form-card{padding:20px}}
-    @media(max-width:520px){.shell{padding:16px}.form-card{padding:17px}form{grid-template-columns:1fr}.field.full,.consents,.actions{grid-column:auto}}
+    @media(max-width:520px){.shell{padding:16px}.form-card{padding:17px}form{grid-template-columns:1fr}.field.full,.consents,.actions,.section-label{grid-column:auto}}
   </style>
 </head>
 <body>
@@ -53,90 +59,112 @@
     </header>
     <main>
       <section class="intro">
-        <p class="eyebrow">For real estate agents with quiet leads</p>
-        <h1>Your next deal may already be in your database.</h1>
-        <p>Get a personalized opportunity report using your own estimates. See the lead value, follow-up time, and commission potential tied to the people who have gone quiet.</p>
-        <div class="proof"><strong>Built around your numbers</strong><span>Share a few estimates about your database. ARKON will prepare the report and follow up about your request.</span></div>
+        <p class="eyebrow">A free report for real estate professionals</p>
+        <h1>See where follow-up time and opportunities may be slipping away.</h1>
+        <p>Share a few estimates about the business or team ARKON would support. We’ll use your answers to prepare a report about quiet leads, unanswered calls, and the time spent coordinating appointments.</p>
+        <div class="report-card">
+          <strong>What happens next</strong>
+          <ul>
+            <li>We’ll send you a personalized opportunity report based on your estimates.</li>
+            <li>We’ll prepare a separate ARKON action plan for a follow-up conversation, showing how ARKON could address the gaps you identified.</li>
+          </ul>
+        </div>
       </section>
       <section class="form-card" aria-labelledby="form-title">
-        <h2 id="form-title">Get Your Quiet Lead Opportunity Report</h2>
-        <p class="hint">Required fields are marked with an asterisk. Your details will be added to the ARKON sales CRM so our team can follow up.</p>
-        <form id="demo-form">
+        <h2 id="form-title">Get Your Free Opportunity Report</h2>
+        <p class="hint">Tell us about the team you want ARKON to support. Ranges and “not sure” answers are welcome.</p>
+        <form id="report-form">
+          <p class="section-label">About you and your team</p>
           <div class="field"><label for="firstName">First name *</label><input id="firstName" name="firstName" autocomplete="given-name" required maxlength="120"></div>
           <div class="field"><label for="lastName">Last name *</label><input id="lastName" name="lastName" autocomplete="family-name" required maxlength="120"></div>
-          <div class="field full"><label for="companyName">Brokerage name *</label><input id="companyName" name="companyName" autocomplete="organization" required maxlength="160"></div>
+          <div class="field full"><label for="companyName">Brokerage or team name *</label><input id="companyName" name="companyName" autocomplete="organization" required maxlength="160"></div>
           <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="80"></div>
           <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="180"></div>
-          <div class="field"><label for="quietLeadCount">How many leads have gone quiet?</label><input id="quietLeadCount" name="quietLeadCount" type="number" min="0" max="1000000" placeholder="For example, 500"></div>
+          <div class="field"><label for="businessRole">Which best describes your role? *</label><select id="businessRole" name="businessRole" required><option value="">Choose one</option><option>Owner/managing broker</option><option>Team lead/manager</option><option>Individual agent</option><option>Other</option></select></div>
+          <div class="field" id="agent-count-field" hidden><label for="activeAgentCount">How many active agents would you want ARKON to support? *</label><input id="activeAgentCount" name="activeAgentCount" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Enter a number"><small>Use the team size you want included in the action plan.</small></div>
+
+          <p class="section-label">About your follow-up</p>
+          <div class="field full"><label for="quietLeadCount">Across the database you’d want ARKON to help with, about how many leads have gone quiet?</label><input id="quietLeadCount" name="quietLeadCount" type="number" min="0" max="1000000" placeholder="For example, 500"></div>
+          <div class="field"><label for="missedCallsPerWeek">About how many inbound calls go unanswered in a typical week? *</label><select id="missedCallsPerWeek" name="missedCallsPerWeek" required><option value="">Choose an estimate</option><option>None</option><option>1–2</option><option>3–5</option><option>6–10</option><option>11 or more</option><option>Not sure</option></select></div>
+          <div class="field"><label for="coordinationHoursPerWeek">About how many hours each week do you and your team spend scheduling or coordinating showings and client appointments, including rescheduling, reminders, and confirmations? *</label><select id="coordinationHoursPerWeek" name="coordinationHoursPerWeek" required><option value="">Choose an estimate</option><option>Under 1 hour</option><option>1–3 hours</option><option>4–7 hours</option><option>8–15 hours</option><option>More than 15 hours</option><option>Not sure</option></select></div>
           <div class="field"><label for="followUpTimePerLead">Active follow-up time per quiet lead *</label><select id="followUpTimePerLead" name="followUpTimePerLead" required><option value="">Select an estimate</option><option>Under 5 minutes</option><option>5–10 minutes</option><option>11–20 minutes</option><option>21–30 minutes</option><option>More than 30 minutes</option></select></div>
-          <div class="field"><label for="medianHomePrice">Median home price in your market *</label><input id="medianHomePrice" name="medianHomePrice" type="number" min="0" step="1000" required placeholder="$"></div>
+          <div class="field"><label for="medianHomePrice">Median home price in your market *</label><input id="medianHomePrice" name="medianHomePrice" type="number" min="0" step="1000" required placeholder="For example, 450000"></div>
           <div class="field"><label for="commissionRate">Commission for one side of a sale (%) *</label><input id="commissionRate" name="commissionRate" type="number" min="0" max="100" step=".1" required placeholder="For example, 2.5"></div>
-          <div class="field"><label for="closeRate">Of re-engaged leads, how many eventually close? *</label><select id="closeRate" name="closeRate" required><option value="">Select an estimate</option><option>Under 5%</option><option>5–10%</option><option>11–20%</option><option>21–30%</option><option>More than 30%</option></select></div>
-          <div class="field"><label for="reengagementRate">How many quiet leads re-engage? *</label><select id="reengagementRate" name="reengagementRate" required><option value="">Select an estimate</option><option>Under 5%</option><option>5–10%</option><option>11–20%</option><option>21–30%</option><option>More than 30%</option></select></div>
-          <div class="field full"><label for="paidLeadShare">Quiet leads from paid sources such as Zillow or Realtor.com (%) *</label><select id="paidLeadShare" name="paidLeadShare" required><option value="">Select an estimate</option><option>Under 10%</option><option>10–25%</option><option>26–50%</option><option>51–75%</option><option>More than 75%</option></select></div>
+          <div class="field"><label for="closeRate">Of re-engaged leads, how many eventually close? *</label><select id="closeRate" name="closeRate" required><option value="">Select an estimate</option><option>Under 5%</option><option>5–10%</option><option>11–20%</option><option>21–30%</option><option>More than 30%</option><option>Not sure</option></select></div>
+          <div class="field"><label for="reengagementRate">How many quiet leads re-engage? *</label><select id="reengagementRate" name="reengagementRate" required><option value="">Select an estimate</option><option>Under 5%</option><option>5–10%</option><option>11–20%</option><option>21–30%</option><option>More than 30%</option><option>Not sure</option></select></div>
+          <div class="field full"><label for="paidLeadShare">Quiet leads from paid sources such as Zillow or Realtor.com (%) *</label><select id="paidLeadShare" name="paidLeadShare" required><option value="">Select an estimate</option><option>Under 10%</option><option>10–25%</option><option>26–50%</option><option>51–75%</option><option>More than 75%</option><option>Not sure</option></select></div>
           <div class="consents">
-            <label class="check"><input type="checkbox" name="contactConsent" required><span><strong>Contact permission *</strong><br>I agree ARKON Systems may contact me by email or phone about this report request. This is not consent to unrelated marketing.</span></label>
-            <label class="check"><input type="checkbox" name="smsTransactionalConsent"><span>I consent to non-marketing text messages from ARKON Systems about scheduling and responding to this request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out.</span></label>
+            <label class="check"><input type="checkbox" name="contactConsent" required><span><strong>Contact permission *</strong><br>I agree ARKON Systems may contact me by email or phone about this report request and related follow-up. This is not consent to unrelated marketing.</span></label>
+            <label class="check"><input type="checkbox" name="smsTransactionalConsent"><span>I consent to non-marketing text messages from ARKON Systems about my report request and related scheduling. Message frequency varies. Message and data rates may apply. Reply STOP to opt out.</span></label>
             <label class="check"><input type="checkbox" name="smsMarketingConsent"><span>I consent to marketing and promotional text messages from ARKON Systems. Message frequency varies. Message and data rates may apply. Reply STOP to opt out.</span></label>
           </div>
           <div class="honeypot" aria-hidden="true"><label for="companyWebsite">Company website</label><input id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
-          <div class="actions"><button id="submit-button" type="submit">Get My Free Quiet Lead Report</button><p id="status" class="status" role="status" aria-live="polite"></p></div>
+          <div class="actions"><button id="submit-button" type="submit">Send My Free Report</button><p id="status" class="status" role="status" aria-live="polite"></p></div>
         </form>
       </section>
     </main>
     <footer>ARKON SYSTEMS © 2026 ARKON Systems. <a href="https://www.arkonsysai.com/privacy">Privacy</a> · <a href="https://www.arkonsysai.com/terms">Terms</a></footer>
   </div>
   <script>
-    const form = document.getElementById('demo-form');
-    const status = document.getElementById('status');
-    const button = document.getElementById('submit-button');
-    form.addEventListener('submit', async (event) => {
+    const form=document.getElementById('report-form');
+    const status=document.getElementById('status');
+    const button=document.getElementById('submit-button');
+    const roleField=document.getElementById('businessRole');
+    const agentCountField=document.getElementById('agent-count-field');
+    const agentCountInput=document.getElementById('activeAgentCount');
+    function syncAgentCount(){
+      const needsCount=['Owner/managing broker','Team lead/manager'].includes(roleField.value);
+      agentCountField.hidden=!needsCount;
+      agentCountInput.required=needsCount;
+      if(!needsCount) agentCountInput.value='';
+    }
+    roleField.addEventListener('change',syncAgentCount);
+    syncAgentCount();
+    form.addEventListener('submit',async(event)=>{
       event.preventDefault();
-      const data = new FormData(form);
-      const checked = name => data.get(name) === 'on';
-      const consentRecordedAt = new Date().toISOString();
-      const payload = {
-        firstName: String(data.get('firstName') || '').trim(),
-        lastName: String(data.get('lastName') || '').trim(),
-        email: String(data.get('email') || '').trim(),
-        phone: String(data.get('phone') || '').trim(),
-        companyName: String(data.get('companyName') || '').trim(),
-        website: '',
-        businessType: 'Real estate',
-        sourcePath: window.location.pathname,
-        contactConsent: checked('contactConsent'),
+      const data=new FormData(form);
+      const checked=name=>data.get(name)==='on';
+      const consentRecordedAt=new Date().toISOString();
+      const payload={
+        firstName:String(data.get('firstName')||'').trim(),
+        lastName:String(data.get('lastName')||'').trim(),
+        email:String(data.get('email')||'').trim(),
+        phone:String(data.get('phone')||'').trim(),
+        companyName:String(data.get('companyName')||'').trim(),
+        website:'',
+        businessType:'Real estate',
+        businessRole:String(data.get('businessRole')||''),
+        activeAgentCount:String(data.get('activeAgentCount')||''),
+        sourcePath:window.location.pathname,
+        contactConsent:checked('contactConsent'),
         consentRecordedAt,
-        privacyVersion: '2026-07-28',
-        smsTransactionalConsent: checked('smsTransactionalConsent'),
-        smsMarketingConsent: checked('smsMarketingConsent'),
-        smsConsentRecordedAt: checked('smsTransactionalConsent') || checked('smsMarketingConsent') ? consentRecordedAt : '',
-        leadMetrics: {
-          quietLeadCount: String(data.get('quietLeadCount') || '').trim(),
-          followUpTimePerLead: String(data.get('followUpTimePerLead') || '').trim(),
-          medianHomePrice: String(data.get('medianHomePrice') || '').trim(),
-          commissionRate: String(data.get('commissionRate') || '').trim(),
-          closeRate: String(data.get('closeRate') || '').trim(),
-          reengagementRate: String(data.get('reengagementRate') || '').trim(),
-          paidLeadShare: String(data.get('paidLeadShare') || '').trim()
+        privacyVersion:'2026-07-28',
+        smsTransactionalConsent:checked('smsTransactionalConsent'),
+        smsMarketingConsent:checked('smsMarketingConsent'),
+        smsConsentRecordedAt:checked('smsTransactionalConsent')||checked('smsMarketingConsent')?consentRecordedAt:'',
+        leadMetrics:{
+          quietLeadCount:String(data.get('quietLeadCount')||'').trim(),
+          followUpTimePerLead:String(data.get('followUpTimePerLead')||'').trim(),
+          medianHomePrice:String(data.get('medianHomePrice')||'').trim(),
+          commissionRate:String(data.get('commissionRate')||'').trim(),
+          closeRate:String(data.get('closeRate')||'').trim(),
+          reengagementRate:String(data.get('reengagementRate')||'').trim(),
+          paidLeadShare:String(data.get('paidLeadShare')||'').trim(),
+          missedCallsPerWeek:String(data.get('missedCallsPerWeek')||'').trim(),
+          coordinationHoursPerWeek:String(data.get('coordinationHoursPerWeek')||'').trim()
         }
       };
-      button.disabled = true;
-      status.textContent = 'Sending your request…';
-      try {
-        const response = await fetch('/api/demo-request', {
-          method: 'POST',
-          headers: {'content-type':'application/json'},
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.ok !== true) throw new Error(result.message || 'Request could not be sent.');
-        form.reset();
-        status.textContent = result.message || 'Request received. We will follow up shortly.';
-      } catch {
-        status.textContent = 'We could not send your request. Please try again.';
-      } finally {
-        button.disabled = false;
-      }
+      button.disabled=true;
+      status.textContent='Sending your request…';
+      try{
+        const response=await fetch('/api/demo-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok||result.ok!==true) throw new Error(result.message||'Request could not be sent.');
+        form.reset();syncAgentCount();
+        status.textContent=result.message||'Request received. We’ll send your report and follow up about your ARKON action plan.';
+      }catch{
+        status.textContent='We could not send your request. Please try again.';
+      }finally{button.disabled=false}
     });
   </script>
 </body>
