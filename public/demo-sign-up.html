@@ -161,7 +161,9 @@
         const result=await response.json().catch(()=>({}));
         if(!response.ok||result.ok!==true) throw new Error(result.message||'Request could not be sent.');
         form.reset();syncAgentCount();
-        status.textContent=result.message||'Request received. We’ll send your report and follow up about your ARKON action plan.';
+        status.textContent=result.reportSent
+          ? 'Your report is on its way to your email. We’ll follow up about your ARKON action plan.'
+          : 'Your request is saved. Our team will follow up with your report.';
       }catch{
         status.textContent='We could not send your request. Please try again.';
       }finally{button.disabled=false}
