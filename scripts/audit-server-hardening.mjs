@@ -115,17 +115,35 @@ function jsonRequest(port, payload, options = {}) {
 
 const validPayload = {
   name: 'Jordan Lee',
+  firstName: 'Jordan',
+  lastName: 'Lee',
   email: 'jordan@example.com',
   phone: '(305) 555-0188',
   companyName: 'Jordan Service Group',
   website: 'https://example.com',
-  businessType: 'Home services',
+  businessType: 'Real estate',
+  businessRole: 'Owner/managing broker',
+  activeAgentCount: '5',
   sourcePath: '/',
   message: 'Please show me the workflow.',
   companyWebsite: '',
   contactConsent: true,
   consentRecordedAt: new Date().toISOString(),
-  privacyVersion: '2026-07-28'
+  privacyVersion: '2026-07-28',
+  smsTransactionalConsent: false,
+  smsMarketingConsent: false,
+  smsConsentRecordedAt: '',
+  leadMetrics: {
+    quietLeadCount: '500',
+    followUpTimePerLead: '5–10 minutes',
+    medianHomePrice: '450000',
+    commissionRate: '2.5',
+    closeRate: '5–10%',
+    reengagementRate: '5–10%',
+    paidLeadShare: '51–75%',
+    missedCallsPerWeek: '3–5',
+    coordinationHoursPerWeek: '4–7 hours'
+  }
 };
 
 const stagingPort = 43121;
