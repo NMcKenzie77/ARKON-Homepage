@@ -77,3 +77,14 @@ The homepage presents ARKON as the operating clarity layer for the business day:
 > Your business runs better when everyone knows what needs their attention.
 
 It avoids leading with AI/bot language and keeps the focus on customer memory, warm handoffs, role-specific views, and owner visibility.
+
+## Native real-estate demo intake
+
+The campaign hostname `demo.arkonsysai.com` is served by this ARKON-owned app. The root route renders `public/demo-landing.html`; `/sign-up-page` renders `public/demo-sign-up.html`. The page offers a free real-estate opportunity report covering quiet leads, unanswered calls, and appointment coordination. The form captures role and, for owners/managers, agent count, then forwards answers server-to-server to ARKON Sales CRM. It never calls Resend directly.
+
+Configure these server-side Railway variables on the homepage service:
+
+- `ARKON_SALESCRM_INTAKE_URL`: the HTTPS URL for the Sales CRM `/api/internal/demo-intake` endpoint.
+- `ARKON_DEMO_INTAKE_SECRET`: a unique high-entropy secret shared with the Sales CRM service. Never put it in browser code or source control.
+
+The Sales CRM service must have the same `ARKON_DEMO_INTAKE_SECRET`. Requests create or update a real-estate company lead and primary contact, preserve the prospect role, agency size, quiet-lead estimates, missed-call range, coordination time, and consent record in CRM activity notes, and send the internal alert through the ARKON Platform email service. The Sales CRM endpoint sends the prospect report and an internal action-plan brief through the ARKON Platform email service. The hostname must be attached to the production Railway homepage service and its DNS pointed to Railway before the native form is live.
