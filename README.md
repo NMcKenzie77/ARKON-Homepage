@@ -88,3 +88,6 @@ Configure these server-side Railway variables on the homepage service:
 - `ARKON_DEMO_INTAKE_SECRET`: a unique high-entropy secret shared with the Sales CRM service. Never put it in browser code or source control.
 
 The Sales CRM service must have the same `ARKON_DEMO_INTAKE_SECRET`. Requests create or update a real-estate company lead and primary contact, preserve the prospect role, agency size, quiet-lead estimates, missed-call range, coordination time, and consent record in CRM activity notes, and send the internal alert through the ARKON Platform email service. The Sales CRM endpoint sends the prospect report and an internal action-plan brief through the ARKON Platform email service. The hostname must be attached to the production Railway homepage service and its DNS pointed to Railway before the native form is live.
+
+
+The report form ends with an explicit completion screen. When the Sales CRM calendar is connected, the screen offers an optional 30-minute report-review booking, and the report email contains the same private, one-time booking link. Prospects can still receive and review the report without booking.
