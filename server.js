@@ -22,6 +22,12 @@ const allowedBusinessTypes = new Set([
   'Auto repair shops',
   'Contractors'
 ]);
+const allowedDemoRoles = new Set([
+  'Owner/managing broker',
+  'Team lead/manager',
+  'Individual agent',
+  'Other'
+]);
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -363,6 +369,8 @@ async function handleDemoRequest(req, res) {
       companyName: cleanText(body.companyName, 160),
       website: cleanText(body.website, 240),
       businessType: cleanText(body.businessType, 140),
+      businessRole: cleanText(body.businessRole, 80),
+      activeAgentCount: cleanText(body.activeAgentCount, 40),
       sourcePath: cleanText(body.sourcePath, 220),
       message: cleanMessage(body.message, 2500),
       contactConsent: body.contactConsent === true,
@@ -378,7 +386,9 @@ async function handleDemoRequest(req, res) {
         commissionRate: cleanText(body.leadMetrics?.commissionRate, 40),
         closeRate: cleanText(body.leadMetrics?.closeRate, 40),
         reengagementRate: cleanText(body.leadMetrics?.reengagementRate, 40),
-        paidLeadShare: cleanText(body.leadMetrics?.paidLeadShare, 40)
+        paidLeadShare: cleanText(body.leadMetrics?.paidLeadShare, 40),
+        missedCallsPerWeek: cleanText(body.leadMetrics?.missedCallsPerWeek, 80),
+        coordinationHoursPerWeek: cleanText(body.leadMetrics?.coordinationHoursPerWeek, 80)
       }
     };
 
@@ -389,12 +399,19 @@ async function handleDemoRequest(req, res) {
     const hasValidSmsConsentTimestamp = !payload.smsTransactionalConsent && !payload.smsMarketingConsent
       || (Number.isFinite(smsConsentTimestamp) && smsConsentTimestamp <= Date.now() + (5 * 60 * 1000));
     const validSourcePath = !payload.sourcePath || payload.sourcePath.startsWith('/');
+    const needsAgentCount = payload.businessRole === 'Owner/managing broker'
+      || payload.businessRole === 'Team lead/manager';
+    const validAgentCount = !needsAgentCount
+      || (Number.isInteger(Number(payload.activeAgentCount)) && Number(payload.activeAgentCount) >= 1);
     const validPayload = payload.firstName.length >= 1
+      && payload.lastName.length >= 1
       && isValidEmail(payload.email)
       && isValidPhone(payload.phone)
       && payload.companyName.length >= 2
       && isValidOptionalWebsite(payload.website)
       && allowedBusinessTypes.has(payload.businessType)
+      && allowedDemoRoles.has(payload.businessRole)
+      && validAgentCount
       && validSourcePath
       && payload.contactConsent
       && hasValidConsentTimestamp
@@ -789,8 +806,9 @@ createServer(async (req, res) => {
   };
   const redirectTarget = routeRedirects[normalizedPath(reqUrl)];
   const hostname = getRequestHost(req);
-  const isDemoLanding = hostname === 'demo.arkonsysai.com'
-    && (pathname === '/' || normalizedPath(reqUrl) === '/sign-up-page');
+  const isDemoHost = hostname === 'demo.arkonsysai.com';
+  const isDemoLanding = isDemoHost && normalizedPath(reqUrl) === '/';
+  const isDemoSignup = isDemoHost && normalizedPath(reqUrl) === '/sign-up-page';
   if (redirectTarget) {
     const query = reqUrl.includes('?') ? reqUrl.slice(reqUrl.indexOf('?')) : '';
     res.writeHead(308, {
@@ -814,7 +832,7 @@ createServer(async (req, res) => {
 
   const requestedPath = normalizedPath(reqUrl);
   const isStandaloneFunnel = requestedPath === EMBEDDABLE_FUNNEL_PATH;
-  const isKnownRoute = Boolean(seoPages[requestedPath]) || isStandaloneFunnel || isDemoLanding;
+  const isKnownRoute = Boolean(seoPages[requestedPath]) || isStandaloneFunnel || isDemoLanding || isDemoSignup;
   const route = isKnownRoute ? requestedPath : '/';
 
   if (pathname === '/robots.txt') {
@@ -833,7 +851,11 @@ createServer(async (req, res) => {
     return;
   }
 
-  let filePath = isDemoLanding ? join(distDir, 'demo-sign-up.html') : safePath(reqUrl);
+  let filePath = isDemoLanding
+    ? join(distDir, 'demo-landing.html')
+    : isDemoSignup
+      ? join(distDir, 'demo-sign-up.html')
+      : safePath(reqUrl);
   if (!filePath.startsWith(distDir)) {
     res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
@@ -855,7 +877,7 @@ createServer(async (req, res) => {
 
   if (ext === '.html') {
     const rawHtml = readFileSync(filePath, 'utf8');
-    const html = (isStandaloneFunnel || isDemoLanding)
+    const html = (isStandaloneFunnel || isDemoLanding || isDemoSignup)
       ? rawHtml
       : injectCrawlableContent(
           injectCrawlableStyles(
