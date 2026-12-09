@@ -31,6 +31,26 @@
     .metric{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
     .metric strong{color:var(--white);text-align:right}
     .estimate{margin-top:14px;padding:12px 14px;background:#091723;border-radius:10px;color:var(--muted);font-size:.83rem}
+    .button{white-space:nowrap;flex:0 0 auto;min-width:196px}
+    .conversation-section{padding-top:24px}
+    .conversation-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102638,#0b1b29)}
+    .chat-window{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#091723}
+    .chat-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.84rem}
+    .chat-topbar strong{color:var(--mint);letter-spacing:.04em}
+    .chat-thread{display:grid;gap:12px;padding:17px}
+    .message{max-width:90%;padding:12px 14px;border-radius:14px;font-size:.93rem;line-height:1.5}
+    .message p{margin:5px 0 0}
+    .message .sender{font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    .from-arkon{justify-self:start;background:#132b3e;color:var(--white);border-bottom-left-radius:4px}
+    .from-arkon .sender{color:var(--mint)}
+    .from-contact{justify-self:end;background:#1d4b45;color:var(--white);border-bottom-right-radius:4px}
+    .from-contact .sender{color:#c1f5e3}
+    .agent-update{align-self:center;padding:20px;border:1px solid #477361;border-radius:15px;background:#0c1d2b}
+    .agent-update .label{color:var(--mint);font-size:.72rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .agent-update h3{margin:8px 0 10px;font-size:1.15rem}
+    .agent-update p,.agent-update li{color:var(--muted);font-size:.9rem}
+    .agent-update ul{padding-left:19px;margin:10px 0 0}
+    .conversation-note{margin:12px 2px 0;color:var(--muted);font-size:.78rem}
     section{padding:52px 0}
     .section-head{max-width:740px;margin-bottom:28px}
     h2{font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.12;letter-spacing:-.03em;margin:8px 0 12px}
@@ -61,8 +81,8 @@
       <section class="hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">A free opportunity report for real estate teams</p>
-          <h1 id="hero-title">See where leads, calls, and coordination may be costing your team time.</h1>
-          <p class="hero-copy">Answer a few questions about the business ARKON would support. We’ll send you a personalized report on quiet leads, unanswered calls, and time spent coordinating showings and appointments.</p>
+          <h1 id="hero-title">See how an ARKON digital team could help your real estate team.</h1>
+          <p class="hero-copy">Get a free opportunity report on quiet leads, missed calls, and showing coordination. Then see how ARKON can help your team act on what the report finds.</p>
           <div class="actions">
             <a class="button" href="/sign-up-page">Get my free report</a>
             <span class="micro">A few estimates. No spreadsheet required.</span>
@@ -70,10 +90,10 @@
         </div>
         <aside class="report-preview" aria-label="What the report considers">
           <span class="label">Your report considers</span>
-          <h2>Three places follow-up can stall</h2>
-          <div class="metric"><span>Quiet leads</span><strong>Re-engagement opportunity</strong></div>
-          <div class="metric"><span>Unanswered calls</span><strong>Response gaps</strong></div>
-          <div class="metric"><span>Appointments</span><strong>Coordination time</strong></div>
+          <h2>Where your digital team can help</h2>
+          <div class="metric"><span>Quiet leads</span><strong>NAYA follows up</strong></div>
+          <div class="metric"><span>Missed calls</span><strong>VERA captures and routes</strong></div>
+          <div class="metric"><span>Showings</span><strong>CALEB coordinates</strong></div>
           <div class="estimate">The report uses the estimates you provide. It shows assumptions clearly and does not promise a specific revenue result.</div>
         </aside>
       </section>
@@ -81,13 +101,46 @@
       <section aria-labelledby="coverage-title">
         <div class="section-head">
           <p class="eyebrow">Where ARKON can help</p>
-          <h2 id="coverage-title">One back office for the work around the client conversation.</h2>
-          <p>The report helps identify which of these areas deserves attention first. The tailored ARKON action plan then connects your answers to a practical way to address them.</p>
+          <h2 id="coverage-title">A digital team for the work around every client conversation.</h2>
+          <p>Your report shows where support may matter most. The ARKON action plan connects those needs to the right digital teammates: lead follow-up, call response, and showing coordination.</p>
         </div>
         <div class="cards">
           <article class="card"><span class="number">01</span><h3>Reconnect quiet leads</h3><p>Use the history and follow-up rules you approve to restart appropriate conversations and bring replies back to the agent.</p></article>
           <article class="card"><span class="number">02</span><h3>Respond when calls are missed</h3><p>Capture what callers need, route the request with context, and keep the next response from disappearing into voicemail.</p></article>
           <article class="card"><span class="number">03</span><h3>Coordinate appointments and showings</h3><p>Help with scheduling, reminders, confirmations, and follow-up details so agents spend less time chasing logistics.</p></article>
+        </div>
+      </section>
+
+      <section class="conversation-section" aria-labelledby="naya-title">
+        <div class="section-head">
+          <p class="eyebrow">A real conversation, not a canned blast</p>
+          <h2 id="naya-title">See NAYA turn a quiet lead into a showing.</h2>
+          <p>NAYA follows the context, listens to what the client needs, and coordinates the next step with the agent.</p>
+        </div>
+        <div class="conversation-panel">
+          <div>
+            <div class="chat-window" aria-label="Illustrative text conversation between NAYA and Jordan Lee">
+              <div class="chat-topbar"><strong>NAYA · HAWTHORNE REALTY</strong><span>Example conversation</span></div>
+              <div class="chat-thread">
+                <div class="message from-arkon"><span class="sender">NAYA</span><p>Hi Jordan, this is NAYA with Hawthorne Realty. Alex asked me to follow up about your search near Brawley School Road. Are you still looking for a 3-bedroom around $450,000?</p></div>
+                <div class="message from-contact"><span class="sender">Jordan</span><p>Yes, and two baths would be ideal. I work until 5, so I miss calls during the day.</p></div>
+                <div class="message from-arkon"><span class="sender">NAYA</span><p>Thanks, that helps. I found a home near Brawley School Road that may fit. Would Thursday at 5:30 or 6:15 work to see it?</p></div>
+                <div class="message from-contact"><span class="sender">Jordan</span><p>5:30 works. Can you text me the address?</p></div>
+                <div class="message from-arkon"><span class="sender">NAYA</span><p>You’re booked for Thursday at 5:30 at 123 Cove Drive. I’ve sent Alex the showing details and your search preferences.</p></div>
+              </div>
+            </div>
+            <p class="conversation-note">Illustrative example. Showing times depend on connected calendar availability and the team’s booking rules.</p>
+          </div>
+          <aside class="agent-update" aria-label="Agent notification example">
+            <span class="label">Agent update</span>
+            <h3>Showing booked · Thursday, 5:30 PM</h3>
+            <p><strong>Jordan Lee</strong> · 3 bed / 2 bath · around $450,000</p>
+            <ul>
+              <li>Looking near Brawley School Road</li>
+              <li>Text works best during the workday</li>
+              <li>Showing details and client context included</li>
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -103,8 +156,8 @@
         </div>
       </section>
 
-      <section class="action-panel" aria-label="Request your free report">
-        <div><p class="eyebrow">Start with your report</p><h2>Find the first place ARKON can give your team time back.</h2><p>We’ll tailor the follow-up to the number of agents and the challenges you share.</p></div>
+      <section class="action-panel" aria-label="See how ARKON can help your team">
+        <div><p class="eyebrow">Your free report is the starting point</p><h2>How could ARKON’s digital team help your team?</h2><p>Share your team size and the challenges you face. We’ll prepare your report and a practical first-step action plan.</p></div>
         <a class="button" href="/sign-up-page">Get my free report</a>
       </section>
       <p class="disclosure">Report estimates are based on the information you provide and are for planning purposes. They are not a guarantee of closed transactions or revenue. ARKON examples are illustrative; actual workflows depend on your business rules, systems, and approved implementation.</p>
