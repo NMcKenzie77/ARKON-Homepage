@@ -430,8 +430,9 @@ async function handleDemoRequest(req, res) {
     const crmResult = await sendDemoRequestToCrm(payload);
     jsonResponse(res, 200, {
       ok: true,
-      message: 'Request received. We will follow up shortly.',
-      leadId: crmResult.leadId || null
+      message: 'Request received.',
+      leadId: crmResult.leadId || null,
+      reportSent: crmResult.reportSent === true
     });
   } catch (error) {
     if (error?.message === 'Request body too large') {
