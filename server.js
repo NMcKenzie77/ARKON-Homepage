@@ -432,7 +432,8 @@ async function handleDemoRequest(req, res) {
       ok: true,
       message: 'Request received.',
       leadId: crmResult.leadId || null,
-      reportSent: crmResult.reportSent === true
+      reportSent: crmResult.reportSent === true,
+      bookingUrl: typeof crmResult.bookingUrl === 'string' ? crmResult.bookingUrl : null
     });
   } catch (error) {
     if (error?.message === 'Request body too large') {
