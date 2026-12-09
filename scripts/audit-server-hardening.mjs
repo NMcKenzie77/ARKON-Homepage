@@ -115,17 +115,35 @@ function jsonRequest(port, payload, options = {}) {
 
 const validPayload = {
   name: 'Jordan Lee',
+  firstName: 'Jordan',
+  lastName: 'Lee',
   email: 'jordan@example.com',
   phone: '(305) 555-0188',
   companyName: 'Jordan Service Group',
   website: 'https://example.com',
-  businessType: 'Home services',
+  businessType: 'Real estate',
+  businessRole: 'Owner/managing broker',
+  activeAgentCount: '5',
   sourcePath: '/',
   message: 'Please show me the workflow.',
   companyWebsite: '',
   contactConsent: true,
   consentRecordedAt: new Date().toISOString(),
-  privacyVersion: '2026-07-28'
+  privacyVersion: '2026-07-28',
+  smsTransactionalConsent: false,
+  smsMarketingConsent: false,
+  smsConsentRecordedAt: '',
+  leadMetrics: {
+    quietLeadCount: '500',
+    followUpTimePerLead: '5–10 minutes',
+    medianHomePrice: '450000',
+    commissionRate: '2.5',
+    closeRate: '5–10%',
+    reengagementRate: '5–10%',
+    paidLeadShare: '51–75%',
+    missedCallsPerWeek: '3–5',
+    coordinationHoursPerWeek: '4–7 hours'
+  }
 };
 
 const stagingPort = 43121;
@@ -238,8 +256,8 @@ try {
   assert(funnelPage.status === 200, `Expected the standalone real-estate funnel to return 200, received ${funnelPage.status}.`);
   assert(!funnelPage.headers['x-frame-options'], 'The funnel page must not keep the global X-Frame-Options denial.');
   const funnelPolicy = String(funnelPage.headers['content-security-policy'] || '');
-  assert(funnelPolicy.includes('frame-ancestors https://gohighlevel.com'), 'The funnel page is missing the narrow HighLevel frame allowlist.');
-  assert(funnelPolicy.includes('https://*.msgsndr.com'), 'The funnel page is missing the HighLevel published-page domain allowlist.');
+  assert(funnelPolicy.includes('frame-ancestors https://arkonsysai.com'), 'The funnel page is missing the ARKON frame allowlist.');
+  assert(funnelPolicy.includes('https://*.arkonsysai.com'), 'The funnel page is missing the ARKON published-page domain allowlist.');
   assert(!funnelPolicy.includes(`frame-ancestors 'none'`), 'The funnel page still blocks all framing.');
   const funnelHtml = decodedBody(funnelPage);
   assert(funnelHtml.includes('Don\'t let the next client go cold'), 'The served funnel page is missing its real-estate headline.');
