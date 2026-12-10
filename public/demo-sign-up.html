@@ -50,6 +50,10 @@
     .completion p{color:var(--muted)}
     .completion .book-link{display:inline-block;margin:8px 0 4px;padding:13px 18px;border-radius:10px;background:var(--mint);color:var(--navy);font-weight:850;text-decoration:none}
     .completion .book-link:hover{filter:brightness(1.06)}
+    main.completion-state{grid-template-columns:minmax(0,760px);justify-content:center;align-items:center;min-height:65vh}
+    .completion-page-card{width:100%;padding:clamp(24px,5vw,48px)}
+    .completion-page-card .completion{margin-top:0;padding:0;border:0;background:transparent}
+    .completion-page-card .eyebrow{margin:0 0 12px}
     .honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
     footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:.85rem}
     @media(max-width:820px){main{grid-template-columns:1fr;gap:12px;padding:30px 0}.intro{position:static;padding:0}.form-card{padding:20px}}
@@ -137,6 +141,7 @@
         lastName:String(data.get('lastName')||'').trim(),
         email:String(data.get('email')||'').trim(),
         phone:String(data.get('phone')||'').trim(),
+        companyWebsite:String(data.get('companyWebsite')||'').trim(),
         companyName:String(data.get('companyName')||'').trim(),
         website:'',
         businessType:'Real estate',
@@ -167,16 +172,26 @@
         const response=await fetch('/api/demo-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
         const result=await response.json().catch(()=>({}));
         if(!response.ok||result.ok!==true) throw new Error(result.message||'Request could not be sent.');
-        form.hidden=true;
         status.textContent='';
         completion.hidden=false;
+        const eyebrow=document.createElement('p');
+        eyebrow.className='eyebrow';
+        eyebrow.textContent='REQUEST RECEIVED';
         const title=document.createElement('h3');
-        title.textContent='Your report request is complete.';
+        title.textContent=`You're all set, ${payload.firstName}.`;
         const notice=document.createElement('p');
         notice.textContent=result.reportSent
-          ? 'Your personalized report has been sent to your email.'
-          : 'Your request is saved. Our team will follow up with your report.';
+          ? `Your personalized report was sent to ${payload.email}. The ARKON team will use a separate action plan to prepare for follow-up.`
+          : 'Your request has been saved, but the report email was not confirmed. Our team will follow up with you.';
         completion.replaceChildren(title,notice);
+        const completionCard=document.createElement('section');
+        completionCard.className='form-card completion-page-card';
+        completionCard.setAttribute('aria-labelledby','completion-title');
+        title.id='completion-title';
+        completionCard.append(eyebrow,completion);
+        const main=document.querySelector('main');
+        main.classList.add('completion-state');
+        main.replaceChildren(completionCard);
         if(result.bookingUrl){
           try{
             const booking=new URL(result.bookingUrl);
