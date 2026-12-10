@@ -34,13 +34,15 @@
     label{font-weight:650;font-size:.91rem}
     input,select{appearance:none;width:100%;min-height:48px;padding:12px 14px;border:1px solid #37546a;border-radius:10px;background-color:#091723!important;color:var(--white)!important;font:inherit;color-scheme:dark}
     input::placeholder{color:#8297a8}
-    input:focus,select:focus{outline:2px solid var(--mint);outline-offset:1px}
+    input:not([type="checkbox"]):focus,select:focus{outline:2px solid var(--mint);outline-offset:1px}
+    .check input:focus{outline:none}
+    .check input:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
     option{background:#091723;color:#f5f8fc}
     .field small{color:var(--muted);font-size:.82rem}
     .section-label{grid-column:1/-1;margin:7px 0 -7px;padding-top:10px;border-top:1px solid var(--line);color:var(--mint);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     .consents{display:grid;gap:12px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#091723}
     .check{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-weight:400;font-size:.86rem}
-    .check input{appearance:auto;width:18px;min-height:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:var(--mint)}
+    .check input{appearance:auto;width:18px;min-width:18px;min-height:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:var(--mint)}
     .check strong{color:var(--white)}
     button{width:100%;border:0;border-radius:10px;padding:15px;background:var(--mint);color:#07131f;font:inherit;font-weight:850;cursor:pointer}
     button:disabled{opacity:.65;cursor:wait}
@@ -82,7 +84,7 @@
       <section class="form-card" aria-labelledby="form-title">
         <h2 id="form-title">Get Your Free Opportunity Report</h2>
         <p class="hint">Tell us about the team you want ARKON to support. Ranges are welcome; if you’re unsure, choose your closest estimate.</p>
-        <form id="report-form">
+        <form id="report-form" autocomplete="off">
           <p class="section-label">About you and your team</p>
           <div class="field"><label for="firstName">First name *</label><input id="firstName" name="firstName" autocomplete="given-name" required maxlength="120"></div>
           <div class="field"><label for="lastName">Last name *</label><input id="lastName" name="lastName" autocomplete="family-name" required maxlength="120"></div>
@@ -120,6 +122,10 @@
     const status=document.getElementById('status');
     const button=document.getElementById('submit-button');
     const completion=document.getElementById('completion-panel');
+    const consentCheckboxes=form.querySelectorAll('input[type="checkbox"]');
+    const clearConsentChoices=()=>consentCheckboxes.forEach(input=>{input.checked=false;});
+    clearConsentChoices();
+    window.addEventListener('pageshow',clearConsentChoices);
     const roleField=document.getElementById('businessRole');
     const agentCountField=document.getElementById('agent-count-field');
     const agentCountInput=document.getElementById('activeAgentCount');
