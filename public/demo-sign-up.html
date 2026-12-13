@@ -32,6 +32,7 @@
     .field.full,.consents,.actions{grid-column:1/-1}
     .field[hidden]{display:none}
     label{font-weight:650;font-size:.91rem}
+    .role-field label,#agent-count-field label{display:block;min-height:3.1em}
     input,select{appearance:none;width:100%;min-height:48px;padding:12px 14px;border:1px solid #37546a;border-radius:10px;background-color:#091723!important;color:var(--white)!important;font:inherit;color-scheme:dark}
     input::placeholder{color:#8297a8}
     input:not([type="checkbox"]):focus,select:focus{outline:2px solid var(--mint);outline-offset:1px}
@@ -59,7 +60,7 @@
     .honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
     footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:.85rem}
     @media(max-width:820px){main{grid-template-columns:1fr;gap:12px;padding:30px 0}.intro{position:static;padding:0}.form-card{padding:20px}}
-    @media(max-width:520px){.shell{padding:16px}.form-card{padding:17px}form{grid-template-columns:1fr}.field.full,.consents,.actions,.section-label{grid-column:auto}}
+    @media(max-width:520px){.shell{padding:16px}.form-card{padding:17px}form{grid-template-columns:1fr}.field.full,.consents,.actions,.section-label{grid-column:auto}.role-field label,#agent-count-field label{min-height:0}}
   </style>
 </head>
 <body>
@@ -91,7 +92,7 @@
           <div class="field full"><label for="companyName">Brokerage or team name *</label><input id="companyName" name="companyName" autocomplete="organization" required maxlength="160"></div>
           <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="80"></div>
           <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="180"></div>
-          <div class="field"><label for="businessRole">Which best describes your role? *</label><select id="businessRole" name="businessRole" required><option value="">Choose one</option><option>Owner/managing broker</option><option>Team lead/manager</option><option>Individual agent</option><option>Other</option></select></div>
+          <div class="field role-field"><label for="businessRole">Which best describes your role? *</label><select id="businessRole" name="businessRole" required><option value="">Choose one</option><option>Owner/managing broker</option><option>Team lead/manager</option><option>Individual agent</option><option>Other</option></select></div>
           <div class="field" id="agent-count-field" hidden><label for="activeAgentCount">How many active agents would you want ARKON to support? *</label><input id="activeAgentCount" name="activeAgentCount" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Enter a number"><small>Use the team size you want included in the action plan.</small></div>
 
           <p class="section-label">About your follow-up</p>
@@ -105,7 +106,7 @@
           <div class="field"><label for="reengagementRate">How many quiet leads re-engage? *</label><select id="reengagementRate" name="reengagementRate" required><option value="">Choose your closest estimate</option><option>Under 5%</option><option>5–10%</option><option>11–20%</option><option>21–30%</option><option>More than 30%</option></select></div>
           <div class="field full"><label for="paidLeadShare">Quiet leads from paid sources such as Zillow or Realtor.com (%) *</label><select id="paidLeadShare" name="paidLeadShare" required><option value="">Select an estimate</option><option>Under 10%</option><option>10–25%</option><option>26–50%</option><option>51–75%</option><option>More than 75%</option><option>Not sure</option></select></div>
           <div class="consents">
-            <label class="check"><input type="checkbox" name="contactConsent" required><span><strong>Contact permission *</strong><br>I agree ARKON Systems may contact me by email or phone about this report request and related follow-up. This is not consent to unrelated marketing.</span></label>
+            <label class="check"><input type="checkbox" name="contactConsent" required><span><strong>Contact permission *</strong> I agree ARKON Systems may contact me by email or phone about this report request and related follow-up. This is not consent to unrelated marketing.</span></label>
             <label class="check"><input type="checkbox" name="smsTransactionalConsent"><span>I consent to non-marketing text messages from ARKON Systems about my report request and related scheduling. Message frequency varies. Message and data rates may apply. Reply STOP to opt out.</span></label>
             <label class="check"><input type="checkbox" name="smsMarketingConsent"><span>I consent to marketing and promotional text messages from ARKON Systems. Message frequency varies. Message and data rates may apply. Reply STOP to opt out.</span></label>
           </div>
