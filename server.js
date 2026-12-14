@@ -388,7 +388,8 @@ async function handleDemoRequest(req, res) {
         reengagementRate: cleanText(body.leadMetrics?.reengagementRate, 40),
         paidLeadShare: cleanText(body.leadMetrics?.paidLeadShare, 40),
         missedCallsPerWeek: cleanText(body.leadMetrics?.missedCallsPerWeek, 80),
-        coordinationHoursPerWeek: cleanText(body.leadMetrics?.coordinationHoursPerWeek, 80)
+        coordinationHoursPerWeek: cleanText(body.leadMetrics?.coordinationHoursPerWeek, 80),
+        showingPrepHoursPerWeek: cleanText(body.leadMetrics?.showingPrepHoursPerWeek, 80)
       }
     };
 
